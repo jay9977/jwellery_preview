@@ -23,6 +23,24 @@ Live at **https://jewellery.advinova.com** since 13-10-26.
 | Uploads | `/opt/jewellery-saas/repo/server/uploads/<slug>/` |
 | Backups | nightly 03:05 UTC → `/var/backups/jewellery-saas/` (DB dump + uploads tar, keep 14). Restore-tested 13-10-26. Pre-deploy dumps also land there. **No offsite copy.** |
 
+## Jaydeep's access (granted 13-10-26 — full project rights, this app only)
+
+`ssh jaydeep@168.144.73.206`, then (also in `~/ACCESS-jewellery-saas.md` on the box):
+
+| Do this | Command |
+|---|---|
+| Deploy | `sudo jewellery-saas-deploy` |
+| Logs | `sudo jewellery-saas-logs -n 200` (`-f` follow, `--since`, `-p err`) |
+| App logins (admin / giriraj) | `sudo jewellery-saas-logins` |
+| Start / stop / restart / status | `sudo systemctl restart jewellery-saas` |
+| Shell as the app user (git, npm, prisma, seed) | `sudo -iu jewellery` |
+| Database (no password — unix socket) | `mysql jewellery_saas`; scratch DBs `jewellery_rehearse_*` |
+| App DB credential | `sudo jewellery-saas-db-password show` · `rotate` (auto-rolls back if the app stops answering) |
+
+**Refused by the server, not by this doc** (27 acceptance checks, run as him, 0 failures — script
+`/root/jewellery-saas-verify-jaydeep.sh`): root shell, other units and their logs, Caddy reload/edit,
+other apps' users/env files, other databases, `mysql` system tables. Caddy/DNS/TLS changes → Darshan.
+
 ## Redeploy
 
 ```bash
