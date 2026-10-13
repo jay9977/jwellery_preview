@@ -1,5 +1,6 @@
 /* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&family=Marcellus&family=Karla:wght@300;400;500;600&family=Lora:wght@400;500;600&family=Work+Sans:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Manrope:wght@300;400;500;600&family=Gilda+Display&family=Nunito+Sans:wght@300;400;600&family=Cinzel:wght@400;500;600&family=Lato:wght@300;400;700&family=Bodoni+Moda:wght@400;500;600&family=Yeseva+One&family=Josefin+Sans:wght@300;400;600&family=Tenor+Sans&family=EB+Garamond:wght@400;500;600&family=Fraunces:wght@300;400;600&family=Outfit:wght@300;400;500&family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&family=Prata&family=Hind:wght@300;400;500&family=Italiana&family=Bellefair&display=swap');
 
 /* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
 @import 'tailwindcss/base';
@@ -79,6 +80,12 @@ body {
 .display-2 {
   font-size: clamp(1.75rem, 3vw, 2.375rem);
   line-height: 1.14;
+}
+/* Newer templates set display type larger; the original design keeps its own scale. */
+[data-premium] .display-2 {
+  font-size: clamp(2rem, 3.8vw, 3.125rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
 }
 .display-3 {
   font-size: clamp(1.5rem, 2.2vw, 1.75rem);
@@ -226,15 +233,15 @@ body {
 @media (hover: hover) and (pointer: fine) {
   .kit-lift:hover {
     transform: translateY(-6px);
-    box-shadow: 0 24px 48px -20px rgb(28 23 18 / 0.35);
-    border-color: rgb(201 164 92 / 0.6);
+    box-shadow: 0 24px 48px -20px rgb(15 22 41 / 0.35);
+    border-color: rgb(224 168 145 / 0.6);
   }
   .kit-zoom:hover img {
     transform: scale(1.06);
   }
   .kit-cta:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 30px -12px rgb(168 130 58 / 0.6);
+    box-shadow: 0 14px 30px -12px rgb(201 139 116 / 0.6);
   }
   .kit-marquee-wrap:hover .kit-marquee {
     animation-play-state: paused;
@@ -561,4 +568,271 @@ body {
 }
 @media (hover: none), (prefers-reduced-motion: reduce) {
   .tpl-cursor-glow { display: none; }
+}
+
+/* Story hero: little gold diamonds that catch the light. */
+.tpl-sparkle {
+  animation: tpl-sparkle 3.2s ease-in-out infinite;
+  opacity: 0;
+}
+@keyframes tpl-sparkle {
+  0%, 100% { opacity: 0; transform: rotate(45deg) scale(0.4); }
+  50% { opacity: 0.9; transform: rotate(45deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tpl-sparkle { animation: none; opacity: 0.5; }
+}
+
+/* =====================================================================
+   Premium layer — glass, grain, nav, magnetic
+   ===================================================================== */
+
+/* Header: clear at the top, frosted glass once the page moves under it. */
+.tpl-header {
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 500ms var(--ease-out),
+    border-color 500ms ease,
+    box-shadow 500ms var(--ease-out),
+    backdrop-filter 500ms ease;
+}
+.tpl-header-glass {
+  background-color: rgb(var(--c-cream) / 0.62);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  border-bottom-color: rgb(var(--c-ink) / 0.08);
+  box-shadow: 0 12px 40px -24px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+/* Browsers without backdrop-filter get a solid bar, so text never sits on clutter. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tpl-header-glass { background-color: rgb(var(--c-cream) / 0.97); }
+}
+
+.tpl-glass-sheet {
+  background-color: rgb(var(--c-cream) / 0.82);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+}
+
+/* Glass panel for text over photographs. */
+.tpl-glass-panel {
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04));
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+[data-shape='soft'] .tpl-glass-panel { border-radius: 1.25rem; }
+[data-shape='round'] .tpl-glass-panel { border-radius: 2rem; }
+
+/* Nav links: a gold line that grows out from the centre. */
+.tpl-nav-link {
+  position: relative;
+  padding-block: 0.5rem;
+  transition: color 200ms ease;
+}
+.tpl-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.15rem;
+  height: 1px;
+  background: rgb(var(--c-gold));
+  transform: scaleX(0);
+  transition: transform 350ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tpl-nav-link:hover::after { transform: scaleX(1); }
+}
+
+/* Film grain: a whisper of texture, like a printed lookbook. */
+.tpl-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-mode='dark'] .tpl-grain { mix-blend-mode: overlay; opacity: 0.08; }
+
+/* Magnetic: the element follows the pointer a little; it eases home when left. */
+.tpl-magnetic {
+  display: inline-flex;
+  transition: transform 450ms var(--ease-out);
+  will-change: transform;
+}
+.tpl-magnetic[data-active] { transition-duration: 120ms; }
+
+/* Columns hero: tall columns of jewellery gliding up (and one gliding down). */
+.tpl-column { animation: tpl-column 40s linear infinite; }
+.tpl-column-reverse { animation-direction: reverse; }
+@keyframes tpl-column {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+/* Coverflow hero: a ring of jewellery turning slowly in 3D. */
+.tpl-carousel { animation: tpl-carousel 40s linear infinite; }
+@keyframes tpl-carousel {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-360deg); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tpl-strip-wrap:hover .tpl-column,
+  .tpl-carousel:hover { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tpl-column, .tpl-carousel { animation: none; }
+}
+
+/* Curtain hero: rich fabric panels in the accent colour with a fine gold weave. */
+.tpl-curtain {
+  background-color: rgb(var(--c-accent-deep));
+  background-image:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.18) 0 2px, transparent 2px 38px),
+    radial-gradient(circle at 50% 40%, rgb(var(--c-gold) / 0.25), transparent 60%);
+}
+.tpl-spin { animation: tpl-spin 40s linear infinite; }
+@keyframes tpl-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .tpl-spin { animation: none; }
+}
+
+/* Vitrine hero: a glass display case with light drifting behind it. */
+.tpl-mesh {
+  background:
+    radial-gradient(40% 50% at 15% 20%, rgb(var(--c-gold) / 0.28), transparent 70%),
+    radial-gradient(35% 45% at 85% 30%, rgb(var(--c-accent) / 0.18), transparent 70%),
+    radial-gradient(45% 50% at 60% 90%, rgb(var(--c-sand) / 0.9), transparent 70%);
+  background-size: 160% 160%;
+  animation: tpl-mesh 18s ease-in-out infinite alternate;
+}
+@keyframes tpl-mesh {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+.tpl-vitrine {
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.15));
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  box-shadow: 0 50px 100px -40px rgb(var(--c-ink) / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.8);
+}
+.tpl-vitrine-card {
+  background: rgb(var(--c-cream) / 0.6);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.55);
+  box-shadow: 0 20px 50px -24px rgb(var(--c-ink) / 0.35);
+}
+/* a band of light that sweeps across the glass every few seconds */
+.tpl-sheen {
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.45) 48%, transparent 60%);
+  background-size: 250% 100%;
+  animation: tpl-sheen 6s var(--ease-in-out) infinite;
+}
+@keyframes tpl-sheen {
+  0%, 55% { background-position: 150% 0; }
+  100% { background-position: -100% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tpl-mesh, .tpl-sheen { animation: none; }
+}
+
+/* ---------- KIT homepage, second pass ---------- */
+
+/* Slow aurora of gold light behind the hero. */
+.kit-aurora {
+  background:
+    radial-gradient(40% 55% at 18% 25%, rgb(224 168 145 / 0.22), transparent 70%),
+    radial-gradient(35% 50% at 85% 20%, rgb(59 58 122 / 0.35), transparent 70%),
+    radial-gradient(45% 45% at 60% 95%, rgb(240 194 174 / 0.14), transparent 70%);
+  background-size: 160% 160%;
+  animation: kit-aurora 20s ease-in-out infinite alternate;
+}
+@keyframes kit-aurora {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+
+/* A glint that travels across the gold words. */
+.kit-shine {
+  background-size: 220% 100%;
+  animation: kit-shine 6s linear infinite;
+}
+@keyframes kit-shine {
+  from { background-position: 100% 0; }
+  to { background-position: -120% 0; }
+}
+
+.kit-glass {
+  background: rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.6);
+}
+
+/* Template tiles: lift, tilt a touch, and let the page scroll inside the frame. */
+.kit-tile {
+  transition: transform 500ms var(--ease-out);
+}
+.kit-tile-img {
+  transition: transform 1600ms var(--ease-out), object-position 3s var(--ease-in-out);
+}
+
+/* Feature cards: a soft gold light that follows the pointer. */
+.kit-spot {
+  position: relative;
+  overflow: hidden;
+}
+.kit-spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgb(224 168 145 / 0.18), transparent 70%);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+/* The featured plan wears a slowly turning gold edge. */
+.kit-border-glow {
+  position: relative;
+  isolation: isolate;
+}
+.kit-border-glow::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(from var(--kit-angle, 0deg), transparent 0 70%, rgb(240 194 174 / 0.9), transparent 85%);
+  animation: kit-turn 6s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 1px;
+}
+@property --kit-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes kit-turn {
+  to { --kit-angle: 360deg; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kit-tile:hover { transform: translateY(-10px) rotate(-0.6deg); }
+  .kit-tile:hover .kit-tile-img { transform: scale(1.04); object-position: 50% 100%; }
+  .kit-spot:hover::before { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-aurora, .kit-shine, .kit-border-glow::after { animation: none; }
+  .kit-tile:hover, .kit-tile:hover .kit-tile-img { transform: none; }
 }

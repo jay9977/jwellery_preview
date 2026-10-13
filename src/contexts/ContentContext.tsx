@@ -115,16 +115,21 @@ export function ContentProvider({ children }: {children: React.ReactNode;}) {
   const [syncError, setSyncError] = useState('');
   const [lastSyncedAt, setLastSyncedAt] = useState('');
   const skipPublish = useRef(true);
+  /** The saved version this editor is building on; sent with every save. */
+  const version = useRef<number | undefined>(undefined);
   const publishTimer = useRef<number | null>(null);
 
   /* ---------- local cache (offline draft) ---------- */
+  // Only a site that really loaded is cached; a cached default (Giriraj) would flash up
+  // on addresses with no site, before the server says so.
   useEffect(() => {
     try {
-      window.localStorage.setItem(storageKey(), JSON.stringify(content));
+      if (noSite || suspended) window.localStorage.removeItem(storageKey());
+      else if (loaded) window.localStorage.setItem(storageKey(), JSON.stringify(content));
     } catch {
 
       /* storage unavailable — in-memory edits still work */}
-  }, [content]);
+  }, [content, loaded, noSite, suspended]);
 
   /* ---------- theme tokens ---------- */
   useEffect(() => {
@@ -148,8 +153,9 @@ export function ContentProvider({ children }: {children: React.ReactNode;}) {
     setSyncError('');
     try {
       const remote = await fetchRemoteContent(backend);
+      version.current = remote.version;
       skipPublish.current = true;
-      setContent(normalize(remote));
+      setContent(normalize(remote.content));
       setIsDirty(false);
       setLastSyncedAt(new Date().toISOString());
       setSyncStatus('synced');
@@ -170,7 +176,7 @@ export function ContentProvider({ children }: {children: React.ReactNode;}) {
     setSyncStatus('saving');
     setSyncError('');
     try {
-      await pushRemoteContent(backend, content);
+      version.current = (await pushRemoteContent(backend, content, version.current)) ?? version.current;
       setIsDirty(false);
       setLastSyncedAt(new Date().toISOString());
       setSyncStatus('synced');

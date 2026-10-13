@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useRef } from 'react';
 import { useContent } from '../hooks/useContent';
 import { trackLead } from '../utils/leads';
 import { Header } from '../components/site/Header';
@@ -44,6 +44,35 @@ import {
   StripGallery } from
 '../components/site/templates/Variants';
 import { TemplateContext } from '../components/site/templates/engine';
+import { StoryFan, StoryOrbit, StoryRail } from '../components/site/templates/StoryHero';
+import {
+  BentoHero,
+  ColumnsHero,
+  CoverflowHero,
+  MarqueeHero,
+  SpotlightHero,
+  ZoomHero } from
+'../components/site/templates/Heroes';
+import { GlassHeader } from '../components/site/GlassHeader';
+import { CurtainHero, HorizontalHero, StackHero, TextMaskHero } from '../components/site/templates/Heroes2';
+import { VitrineHero } from '../components/site/templates/VitrineHero';
+import {
+  AccordionCategories,
+  BannerNewsletter,
+  CardsFaq,
+  CarouselFeatured,
+  FeatureJournal,
+  GlassNewsletter,
+  ListCategories,
+  ListJournal,
+  MarqueeTestimonials,
+  MarqueeTrust,
+  MasonryGallery,
+  StackTestimonials,
+  StickyEditorial,
+  StickyFaq,
+  TextMaskPromo } from
+'../components/site/templates/Sections2';
 import { templateById, type TemplateDef } from '../data/templates';
 import { hexToRgbTriple, mixHex } from '../utils/color';
 import { motion, useScroll, useSpring } from 'framer-motion';
@@ -75,14 +104,43 @@ function lightVars(c: ThemeColors): Vars {
 type Layouts = TemplateDef['layout'];
 type LayoutSection = keyof Layouts & keyof Sections;
 const LAYOUTS: {[K in LayoutSection]: Record<Layouts[K], React.ComponentType<{data: Sections[K];}>>} = {
-  hero: { card: Hero, center: RoyalHero, split: SplitHero, collage: CollageHero },
-  categories: { grid: Categories, arch: RoyalCategories, circle: CircleCategories, scroll: ScrollCategories },
-  featured: { cards: Featured, framed: RoyalFeatured, minimal: MinimalFeatured, spotlight: SpotlightFeatured },
-  promo: { split: Promo, parallax: RoyalPromo, band: BandPromo },
-  trust: { row: Trust, diamond: RoyalTrust, cards: CardsTrust },
-  testimonials: { grid: Testimonials, carousel: RoyalTestimonials },
-  editorial: { side: Editorial, arch: RoyalEditorial, overlap: OverlapEditorial },
-  gallery: { grid: Gallery, mosaic: RoyalGallery, strip: StripGallery }
+  hero: {
+    card: Hero,
+    center: RoyalHero,
+    split: SplitHero,
+    collage: CollageHero,
+    'story-orbit': StoryOrbit,
+    'story-fan': StoryFan,
+    'story-rail': StoryRail,
+    marquee: MarqueeHero,
+    spotlight: SpotlightHero,
+    bento: BentoHero,
+    zoom: ZoomHero,
+    columns: ColumnsHero,
+    coverflow: CoverflowHero,
+    textmask: TextMaskHero,
+    horizontal: HorizontalHero,
+    curtain: CurtainHero,
+    stack: StackHero,
+    vitrine: VitrineHero
+  },
+  categories: {
+    grid: Categories,
+    arch: RoyalCategories,
+    circle: CircleCategories,
+    scroll: ScrollCategories,
+    accordion: AccordionCategories,
+    list: ListCategories
+  },
+  featured: { cards: Featured, framed: RoyalFeatured, minimal: MinimalFeatured, spotlight: SpotlightFeatured, carousel: CarouselFeatured },
+  promo: { split: Promo, parallax: RoyalPromo, band: BandPromo, textmask: TextMaskPromo },
+  trust: { row: Trust, diamond: RoyalTrust, cards: CardsTrust, marquee: MarqueeTrust },
+  testimonials: { grid: Testimonials, carousel: RoyalTestimonials, marquee: MarqueeTestimonials, stack: StackTestimonials },
+  editorial: { side: Editorial, arch: RoyalEditorial, overlap: OverlapEditorial, sticky: StickyEditorial },
+  gallery: { grid: Gallery, mosaic: RoyalGallery, strip: StripGallery, masonry: MasonryGallery },
+  journal: { grid: Journal, list: ListJournal, feature: FeatureJournal },
+  faq: { accordion: Faq, cards: CardsFaq, sticky: StickyFaq },
+  newsletter: { centered: Newsletter, banner: BannerNewsletter, glass: GlassNewsletter }
 };
 
 function ScrollProgress() {
@@ -112,12 +170,18 @@ export function Landing() {
   const { sections, order } = content;
   const tpl = templateById(content.theme.templateId);
   const dark = tpl.mode === 'dark';
+  // The original design renders exactly as it was built: no engine attributes, no extras.
+  const premium = tpl.id !== 'original';
 
-  // Everyone who reaches the site becomes a lead the moment they land, so the
-  // leads desk sees them even if they never fill anything in.
+  // Everyone who reaches a client's site becomes a lead the moment they land, so the
+  // leads desk sees them even if they never fill anything in. The platform's own
+  // homepage belongs to no client, so nothing is tracked there.
+  const tracked = useRef(false);
   useEffect(() => {
+    if (!loaded || noSite || tracked.current) return;
+    tracked.current = true;
     trackLead('arrived');
-  }, []);
+  }, [loaded, noSite]);
 
   if (noSite) {
     return (
@@ -151,14 +215,8 @@ export function Landing() {
     if (!sections[id]?.visible) return null;
     if (id in LAYOUTS) return layout(id as LayoutSection);
     switch (id) {
-      case 'journal':
-        return <Journal key={id} data={sections.journal} />;
-      case 'faq':
-        return <Faq key={id} data={sections.faq} />;
       case 'contact':
         return <Contact key={id} data={sections.contact} />;
-      case 'newsletter':
-        return <Newsletter key={id} data={sections.newsletter} />;
       default: {
         // Sections added from the admin panel render through the generic block.
         const section = sections[id];
@@ -170,22 +228,28 @@ export function Landing() {
   const visibleCount = order.filter((id) => sections[id]?.visible).length;
 
   return (
-    <TemplateContext.Provider value={{ motion: tpl.motion, shape: tpl.shape }}>
+    <TemplateContext.Provider value={{ motion: tpl.motion, shape: tpl.shape, premium }}>
       <div
         id="top"
-        data-template={tpl.id}
-        data-mode={tpl.mode}
-        data-shape={tpl.shape}
-        data-hover={tpl.hover}
-        data-scroll={tpl.scroll}
+        {...premium ?
+        {
+          'data-template': tpl.id,
+          'data-premium': '',
+          'data-mode': tpl.mode,
+          'data-shape': tpl.shape,
+          'data-hover': tpl.hover,
+          'data-scroll': tpl.scroll
+        } :
+        {}}
         style={dark ? darkVars(content.theme.colors) : undefined}
-        className="min-h-screen w-full bg-cream text-ink">
+        className={premium ? 'min-h-screen w-full bg-cream text-ink' : 'min-h-screen w-full bg-cream'}>
 
-        {tpl.scroll === 'progress' && <ScrollProgress />}
-        {tpl.cursorGlow && <CursorGlow />}
+        {premium && tpl.scroll === 'progress' && <ScrollProgress />}
+        {premium && tpl.cursorGlow && <CursorGlow />}
+        {premium && <div aria-hidden className="tpl-grain" />}
         <SeoHead seo={content.seo} siteName={content.brand.name} />
         <ErrorBoundary label="Header" fallback={null}>
-          <Header />
+          {tpl.header === 'original' ? <Header /> : <GlassHeader variant={tpl.header} />}
         </ErrorBoundary>
         <main>
           {visibleCount === 0 ?
@@ -202,10 +266,10 @@ export function Landing() {
         <ErrorBoundary label="Footer" fallback={null}>
           {dark ?
           <div style={lightVars(content.theme.colors)}>
-              <Footer />
+              <Footer wordmark />
             </div> :
 
-          <Footer />
+          <Footer wordmark={premium} />
           }
         </ErrorBoundary>
         {/* Overlays are non-essential chrome — if they break, the page still reads. */}

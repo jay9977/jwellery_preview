@@ -27,8 +27,10 @@ import {
   createTenant,
   deleteTenant,
   fetchAccount,
+  fetchTemplatesInUse,
   fetchTenants,
   refreshTenantPhotos,
+  rewriteTenantCopy,
   renewTenant,
   updateTenant,
   type DnsStatus,
@@ -548,6 +550,30 @@ function AddClient({
   const [paletteId, setPaletteId] = useState(() => TEMPLATES.find((t) => t.id === 'royal')?.palette ?? 'auto');
   const [fontId, setFontId] = useState(() => TEMPLATES.find((t) => t.id === 'royal')?.font ?? FONT_PAIRS[0]?.id ?? '');
   const [templateId, setTemplateId] = useState<TemplateId>('royal');
+  const [taken, setTaken] = useState<Record<string, string>>({});
+
+  // Each template belongs to one client: show who has which, and start on a free one.
+  useEffect(() => {
+    let cancelled = false;
+    void fetchTemplatesInUse(backend).then(
+      (inUse) => {
+        if (cancelled) return;
+        setTaken(Object.fromEntries(Object.entries(inUse).map(([id, t]) => [id, t.name])));
+        const free = TEMPLATES.find((t) => t.id !== 'original' && !inUse[t.id]);
+        if (free && inUse[templateId]) {
+          setTemplateId(free.id);
+          setPaletteId(free.palette);
+          setFontId(free.font);
+        }
+      },
+      // Without the list the picker still works; the server refuses a taken template anyway.
+      () => setTaken({})
+    );
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [backend]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -660,6 +686,7 @@ function AddClient({
             <span className={label}>Website template</span>
             <TemplatePicker
               value={templateId}
+              taken={taken}
               onChange={(id) => {
                 // Each template comes with a suggested look — still changeable just below.
                 const def = TEMPLATES.find((t) => t.id === id);
@@ -800,6 +827,21 @@ function EditClient({
   const [confirmDelete, setConfirmDelete] = useState('');
   const [photoBusy, setPhotoBusy] = useState(false);
   const [photoNote, setPhotoNote] = useState('');
+
+  const [copyBusy, setCopyBusy] = useState(false);
+  const [copyNote, setCopyNote] = useState('');
+  async function newCopy() {
+    setCopyBusy(true);
+    setCopyNote('');
+    try {
+      const { ai, aiError } = await rewriteTenantCopy(backend, tenant.id);
+      setCopyNote(ai ? 'New copy written by AI.' : `New copy mix applied${aiError ? ` (AI failed: ${aiError})` : ''}.`);
+    } catch (err) {
+      setCopyNote(err instanceof Error ? err.message : 'Could not rewrite the text.');
+    } finally {
+      setCopyBusy(false);
+    }
+  }
 
   async function newPhotos() {
     setPhotoBusy(true);
@@ -960,7 +1002,18 @@ function EditClient({
         </div>
 
         <section className="rounded-xl border border-stone-200 bg-white p-4">
-          <h3 className="text-sm font-medium text-stone-900">Photos</h3>
+          <h3 className="text-sm font-medium text-stone-900">Text &amp; photos</h3>
+          <p className="mt-1 text-xs text-stone-500">
+            Rewrite every headline, product name, article and FAQ with a fresh mix for this business. Text the client
+            edited is replaced too; photos and design stay.
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <button type="button" disabled={copyBusy} onClick={() => void newCopy()} className={btnGhost}>
+              {copyBusy ? <Loader2Icon className="h-3.5 w-3.5 animate-spin" /> : <SparklesIcon className="h-3.5 w-3.5" />}
+              Rewrite text
+            </button>
+            {copyNote && <span className="text-xs text-stone-600">{copyNote}</span>}
+          </div>
           <p className="mt-1 text-xs text-stone-500">
             Replace every photo on this website with new ones that no other client uses. Photos the client uploaded are
             replaced too.
