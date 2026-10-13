@@ -1,41 +1,35 @@
-# Caddy in front of the platform on the VPS. Every client domain and free subdomain
-# is served by this one block, with an HTTPS certificate issued automatically on the
-# first visit — but only after the API confirms the domain belongs to a client.
+# Caddy site for the platform on the KIT clients box (168.144.73.206).
+# Installed as /etc/caddy/sites-available/jewellery.advinova.com.caddy and enabled by
+# symlink into sites-enabled/ — the box's main Caddyfile imports every enabled site.
 #
-#   1. Build the frontend with VITE_API_URL=/api   (same origin on every domain)
-#   2. Copy dist/ to /var/www/jewellery/dist and run the API on :4001 (pm2 / systemd)
-#   3. Replace kothariit.com below with your PLATFORM_DOMAIN, then: caddy run --config Caddyfile
+# ONE named host only. The box is shared with other clients' apps, so this file must
+# never carry a catch-all `https://` / on-demand-TLS block: that would answer for every
+# hostname no other site claims. Client custom domains and <slug> subdomains are a
+# separate decision (wildcard DNS + a scoped on-demand block), not something to switch on
+# by editing this file.
+#
+#   API      -> node server on 127.0.0.1:4001 (systemd unit jewellery-saas)
+#   frontend -> /opt/jewellery-saas/repo/dist (built with VITE_API_URL=/api)
 
-{
-	on_demand_tls {
-		ask http://localhost:4001/api/domain-check
+jewellery.advinova.com {
+	encode gzip zstd
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy        "strict-origin-when-cross-origin"
+		-Server
 	}
-}
 
-(app) {
 	handle /api/* {
-		reverse_proxy localhost:4001
+		reverse_proxy 127.0.0.1:4001
 	}
+
 	handle /uploads/* {
-		reverse_proxy localhost:4001
+		reverse_proxy 127.0.0.1:4001
 	}
+
 	handle {
-		root * /var/www/jewellery/dist
+		root * /opt/jewellery-saas/repo/dist
 		try_files {path} /index.html
 		file_server
 	}
-	encode gzip
-}
-
-# Your own domain: the super admin panel lives at https://kothariit.com/super-admin
-kothariit.com, www.kothariit.com {
-	import app
-}
-
-# Every client: custom domains and <slug>.kothariit.com subdomains.
-https:// {
-	tls {
-		on_demand
-	}
-	import app
 }

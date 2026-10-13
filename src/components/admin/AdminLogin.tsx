@@ -74,17 +74,19 @@ export function AdminLogin({ onSuccess }: {onSuccess: (mode: 'server' | 'demo', 
             {connected &&
           <label className="block">
                 <span className="text-[11px] font-medium uppercase tracking-widest text-slate-500">
-                  Email <span className="normal-case tracking-normal text-slate-400">(optional)</span>
+                  Username or email <span className="normal-case tracking-normal text-slate-400">(optional)</span>
                 </span>
                 <input
-              type="email"
+              type="text"
               value={email}
+              autoCapitalize="none"
+              spellCheck={false}
               autoComplete="username"
               onChange={(e) => {
                 setEmail(e.target.value);
                 setError('');
               }}
-              placeholder="admin@example.com"
+              placeholder="admin"
               className="mt-2 w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-emerald focus:ring-2 focus:ring-emerald/15" />
 
               </label>

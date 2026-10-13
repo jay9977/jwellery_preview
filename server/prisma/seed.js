@@ -42,10 +42,15 @@ async function main() {
   }
 
   /* ---- 2. That client's editor + leads logins ---- */
-  const email = (process.env.ADMIN_EMAIL ?? 'admin@giriraj.com').toLowerCase();
-  const password = process.env.ADMIN_PASSWORD ?? 'ChangeMe@123';
-  await upsertUser(email, password, 'admin', tenant.id);
-  console.log(`✔ Admin user ready: ${email}`);
+  // No fallback password: a default literal would be a credential shared by every install.
+  const email = (process.env.ADMIN_EMAIL ?? '').trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD ?? '';
+  if (email && password) {
+    await upsertUser(email, password, 'admin', tenant.id);
+    console.log(`✔ Admin user ready: ${email}`);
+  } else {
+    console.log('· ADMIN_EMAIL / ADMIN_PASSWORD not set — client editor login not created.');
+  }
 
   const leadsEmail = (process.env.LEADS_EMAIL ?? '').toLowerCase();
   const leadsPassword = process.env.LEADS_PASSWORD ?? '';
