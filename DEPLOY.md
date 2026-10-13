@@ -12,8 +12,9 @@ Live at **https://jewellery.advinova.com** since 13-10-26.
 | DNS | `jewellery.advinova.com` A → `168.144.73.206` |
 | TLS | Caddy, Let's Encrypt `CN=jewellery.advinova.com` (issued 13-10-26, to 11-01-27); HTTP → HTTPS 308 |
 | Caddy site | `/etc/caddy/sites-available/jewellery.advinova.com.caddy` (copy of [`deploy/Caddyfile`](deploy/Caddyfile)), symlinked into `sites-enabled/` |
+| Client domains | `shrilaxmijewellers.com` (+ `www` → 301 to apex) — own file `/etc/caddy/sites-available/shrilaxmijewellers.com.caddy`, same app, named hosts only. DNS at GoDaddy: A `@` → `168.144.73.206`, CNAME `www` → apex. Let's Encrypt cert issued 13-10-26 (to 11-01-27). The app maps the host to a tenant by `tenants.domain` — until a tenant has `domain = shrilaxmijewellers.com` the site answers *"No website is set up for this domain."* `verified: 13-10-26 · curl + openssl from outside` |
 | App user | `jewellery` (system user, no sudo) |
-| Code | `/opt/jewellery-saas/repo` — branch `dev/darshan/go-live-jewellery-advinova` until its PR merges, then `master` |
+| Code | `/opt/jewellery-saas/repo` — branch `master` (switched 13-10-26, deployed `7ca63d2`) |
 | GitHub auth | read-only deploy key `/home/jewellery/.ssh/id_ed25519` ("clients box (jewellery-saas) - read-only deploy") |
 | Service | systemd `jewellery-saas` → `node src/server.js` on `:4001` (ufw blocks it from outside) |
 | Frontend | `npm run build` → `/opt/jewellery-saas/repo/dist`, served by Caddy; `.env` = `VITE_API_URL=/api` |
@@ -68,3 +69,10 @@ health check → **auto-rollback of code** on failure. Log: `/var/log/jewellery-
 | Login says `Invalid credentials` | wrong password, or seed not run | passwords are in `/root/jewellery-saas-credentials` |
 | `No website is set up for this domain` (404) | host matches no client | expected on the platform host; use `/?site=<slug>` |
 | Logs | | `journalctl -u jewellery-saas -n 100` |
+
+## Adding a client's own domain (done once for shrilaxmijewellers.com, 13-10-26)
+
+1. Client's DNS: A `@` → `168.144.73.206`, CNAME `www` → `@`. Check with `nslookup <domain> 1.1.1.1`.
+2. Darshan / dOps: copy `/etc/caddy/sites-available/shrilaxmijewellers.com.caddy` to `<domain>.caddy`, change the two hostnames, symlink into `sites-enabled/`, `caddy validate` then `systemctl reload caddy`. Never a catch-all block.
+3. Jaydeep: the client must exist on live (`server/scripts/copy-site-to-live.mjs <slug>` from his laptop), then in `/super-admin` set the client's **domain** to `<domain>` (without `www.`).
+4. Prove it from outside: `curl -s https://<domain>/api/content` returns the client's content, not a 404.
