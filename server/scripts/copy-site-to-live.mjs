@@ -2,7 +2,10 @@
 // uploaded images. A client missing on live is created first (12-month plan).
 //
 //   LIVE_USER=admin LIVE_PASS=... NEW_CLIENT_PASS=... \
-//     node server/scripts/copy-site-to-live.mjs giriraj shree-laxmi-jewellers
+//     node server/scripts/copy-site-to-live.mjs giriraj shree-laxmi-jewellers=shrilaxmijewellers.com
+//
+// Each argument is a local slug, or `local-slug=live-slug-or-domain` when the client has a
+// different slug on live (a domain is looked up among the live clients).
 //
 // LIVE_PASS: `sudo jewellery-saas-logins` on the server. NEW_CLIENT_PASS: the login password
 // LOCAL_PASS: the local super admin password, needed only when a client must be created on live.
@@ -36,8 +39,17 @@ const localTenants = async () => (await call(`${LOCAL}/super/tenants`, {
   headers: { Authorization: `Bearer ${await token(LOCAL, process.env.LOCAL_USER ?? 'info@kothariit.com', process.env.LOCAL_PASS)}` }
 })).tenants;
 
-for (const slug of slugs) {
-  const { content } = await call(`${LOCAL}/content`, { headers: { 'X-Tenant': slug } });
+let liveTenants;
+for (const arg of slugs) {
+  const [localSlug, target = localSlug] = arg.split('=');
+  let slug = target;
+  if (target.includes('.')) {
+    liveTenants ??= (await call(`${LIVE}/super/tenants`, { headers: { Authorization: `Bearer ${live}` } })).tenants;
+    const host = target.replace(/^www\./, '').toLowerCase();
+    slug = liveTenants.find((t) => t.domain?.replace(/^www\./, '').toLowerCase() === host)?.slug;
+    if (!slug) throw new Error(`${target}: no live client has this domain.`);
+  }
+  const { content } = await call(`${LOCAL}/content`, { headers: { 'X-Tenant': localSlug } });
 
   // Create the client on live if it is not there yet.
   const exists = await call(`${LIVE}/content`, { headers: { 'X-Tenant': slug } }).then(() => true, (e) => {
@@ -46,7 +58,7 @@ for (const slug of slugs) {
   });
   if (!exists) {
     if (!process.env.LOCAL_PASS) throw new Error(`${slug}: not on live yet; set LOCAL_PASS (local super admin) to create it.`);
-    const t = (await localTenants()).find((x) => x.slug === slug);
+    const t = (await localTenants()).find((x) => x.slug === localSlug);
     if (!t) throw new Error(`${slug}: not found locally.`);
     if (!NEW_CLIENT_PASS || NEW_CLIENT_PASS.length < 8) throw new Error(`${slug}: set NEW_CLIENT_PASS (8+ characters) to create it on live.`);
     await call(`${LIVE}/super/tenants`, {
