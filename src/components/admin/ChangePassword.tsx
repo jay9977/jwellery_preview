@@ -1,10 +1,37 @@
 import { useRef, useState } from 'react';
-import { KeyRoundIcon, Loader2Icon } from 'lucide-react';
+import { EyeIcon, EyeOffIcon, KeyRoundIcon, Loader2Icon } from 'lucide-react';
 import { useContent } from '../../hooks/useContent';
 import { changePassword } from '../../utils/api';
 
 const input =
 'mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-500/15';
+
+/** A password input with a button that shows what was typed. */
+function PasswordInput({ label, hint, autoComplete, value, onChange }: {label: string;hint?: string;autoComplete: string;value: string;onChange: (v: string) => void;}) {
+  const [shown, setShown] = useState(false);
+  return (
+    <label className="mt-4 block text-sm font-medium text-slate-700">
+      {label} {hint && <span className="font-normal text-slate-400">{hint}</span>}
+      <span className="relative block">
+        <input
+          type={shown ? 'text' : 'password'}
+          required
+          autoComplete={autoComplete}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className={`${input} pr-11`} />
+        <button
+          type="button"
+          onClick={() => setShown((v) => !v)}
+          aria-label={shown ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
+          aria-pressed={shown}
+          className="absolute inset-y-0 right-0 mt-1.5 flex w-11 items-center justify-center text-slate-400 hover:text-slate-700">
+          {shown ? <EyeOffIcon className="h-4 w-4" /> : <EyeIcon className="h-4 w-4" />}
+        </button>
+      </span>
+    </label>);
+
+}
 
 /** "Change password" button and its dialog, for whoever is signed in. */
 export function ChangePassword({ className }: {className: string;}) {
@@ -68,18 +95,9 @@ export function ChangePassword({ className }: {className: string;}) {
 
         <form onSubmit={submit} className="p-6">
             <h2 id="change-password-title" className="text-lg font-semibold">Change password</h2>
-            <label className="mt-5 block text-sm font-medium text-slate-700">
-              Current password
-              <input type="password" required autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} className={input} />
-            </label>
-            <label className="mt-4 block text-sm font-medium text-slate-700">
-              New password <span className="font-normal text-slate-400">(8+ characters)</span>
-              <input type="password" required minLength={8} autoComplete="new-password" value={fresh} onChange={(e) => setFresh(e.target.value)} className={input} />
-            </label>
-            <label className="mt-4 block text-sm font-medium text-slate-700">
-              Repeat new password
-              <input type="password" required autoComplete="new-password" value={repeat} onChange={(e) => setRepeat(e.target.value)} className={input} />
-            </label>
+            <PasswordInput label="Current password" autoComplete="current-password" value={current} onChange={setCurrent} />
+            <PasswordInput label="New password" hint="(8+ characters)" autoComplete="new-password" value={fresh} onChange={setFresh} />
+            <PasswordInput label="Repeat new password" autoComplete="new-password" value={repeat} onChange={setRepeat} />
             {error && <p role="alert" className="mt-4 text-sm text-red-600">{error}</p>}
             <div className="mt-6 flex gap-2">
               <button
