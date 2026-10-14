@@ -42,6 +42,7 @@ import { FONT_PAIRS, PALETTES } from '../data/palettes';
 import { TemplatePicker } from '../components/admin/TemplatePicker';
 import { TEMPLATES } from '../data/templates';
 import type { TemplateId } from '../types/content';
+import { ChangePassword } from '../components/admin/ChangePassword';
 
 const PLANS: {id: TenantPlan;label: string;short: string;months: number;}[] = [
 { id: '1m', label: '1 month', short: '1M', months: 1 },
@@ -204,6 +205,7 @@ export function SuperAdmin() {
               <RefreshCwIcon className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
               Refresh
             </button>
+            <ChangePassword className={btnDark} />
             <button
               type="button"
               onClick={() => {

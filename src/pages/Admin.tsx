@@ -33,6 +33,7 @@ import { exportContent, importContent } from '../utils/contentIO';
 import { useAdminAuth } from '../hooks/useAdminAuth';
 import { currentSite } from '../utils/backend';
 import type { SectionId } from '../types/content';
+import { ChangePassword } from '../components/admin/ChangePassword';
 
 type Tab = 'global' | 'theme' | 'social' | 'versions' | 'leads' | 'subscribers' | 'messages' | 'backend' | SectionId;
 
@@ -185,6 +186,8 @@ export function Admin() {
                 Reset
               </button>
             }
+
+            <ChangePassword className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 px-3 py-2 text-xs font-medium text-slate-600 hover:border-slate-400" />
 
             {confirmSignOut ?
             <div className="flex items-center gap-2">

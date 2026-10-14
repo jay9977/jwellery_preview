@@ -314,6 +314,28 @@ app.post('/api/auth/login', loginLimiter, async (req, res, next) => {
   }
 });
 
+/** Any signed-in user changes their own password; the current one must be given. */
+app.post('/api/auth/password', loginLimiter, requireAuth, async (req, res, next) => {
+  try {
+    const { currentPassword, newPassword } = req.body ?? {};
+    const fresh = String(newPassword ?? '');
+    if (fresh.length < 8) return res.status(400).json({ error: 'The new password must be at least 8 characters.' });
+    if (fresh.length > 200) return res.status(400).json({ error: 'The new password is too long.' });
+    const admin = await prisma.adminUser.findUnique({ where: { id: Number(req.admin.sub) } });
+    const ok = await bcrypt.compare(String(currentPassword ?? ''), admin?.passwordHash ?? DUMMY_HASH);
+    // 400, not 401: a wrong current password must not look like an expired session.
+    if (!admin || !ok) return res.status(400).json({ error: 'Current password is incorrect.' });
+    if (await bcrypt.compare(fresh, admin.passwordHash)) {
+      return res.status(400).json({ error: 'The new password must be different from the current one.' });
+    }
+    // ponytail: tokens already issued stay valid until they expire (JWT_EXPIRES_IN); add a token version to revoke them.
+    await prisma.adminUser.update({ where: { id: admin.id }, data: { passwordHash: await bcrypt.hash(fresh, 10) } });
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
 /** Admin: is the current token still valid? Used by the admin panel to gate the UI. */
 app.get('/api/auth/me', requireAuth, async (req, res, next) => {
   try {
