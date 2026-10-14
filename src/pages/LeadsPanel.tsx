@@ -4,6 +4,7 @@ import { useContent } from '../hooks/useContent';
 import { isConnected } from '../utils/backend';
 import { fetchAccount, loginAccount } from '../utils/api';
 import { LeadsTable } from '../components/leads/LeadsTable';
+import { ChangePassword } from '../components/admin/ChangePassword';
 
 type Gate = 'checking' | 'in' | 'out';
 
@@ -172,6 +173,7 @@ export function LeadsPanel() {
 
               Open site
             </a>
+            <ChangePassword className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 px-3 py-2 text-xs font-medium text-slate-600 hover:border-slate-400" />
             <button
               type="button"
               onClick={signOut}

@@ -288,6 +288,11 @@ export async function deleteLead(config: BackendConfig, id: number): Promise<voi
   await request<void>(config, `/leads/${id}`, { method: 'DELETE' });
 }
 
+/** POST /auth/password → changes the signed-in user's own password */
+export async function changePassword(config: BackendConfig, currentPassword: string, newPassword: string): Promise<void> {
+  await request<void>(config, '/auth/password', { method: 'POST', body: JSON.stringify({ currentPassword, newPassword }) });
+}
+
 /** GET /auth/me → confirms the stored token is still accepted by the server */
 export async function verifyToken(config: BackendConfig): Promise<boolean> {
   if (!config.apiKey.trim()) return false;
