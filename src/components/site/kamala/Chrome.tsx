@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Facebook, Instagram, Linkedin, Mail, Twitter, Youtube } from 'lucide-react';
-import { useCart } from '../../../hooks/useCart';
 import { EASE, Lotus, TONES, sized, useCatalogue, whatsappHref } from './kit';
 
 const INTRO_KEY = 'kamala.intro.seen';
@@ -130,7 +129,7 @@ const PAGES = [
 export function Header() {
   const { content, collections, toneOf } = useCatalogue();
   const { brand, sections } = content;
-  const cart = useCart();
+  const phone = sections.contact?.phone || brand.phone;
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mega, setMega] = useState(false);
@@ -187,7 +186,7 @@ export function Header() {
         }
         <div
           className={`relative transition-[background-color,backdrop-filter,box-shadow] duration-500 ${
-          scrolled || mega ? 'bg-[color-mix(in_srgb,var(--k-wine)_92%,transparent)] shadow-[0_20px_50px_-30px_rgb(0_0_0/0.6)] backdrop-blur-xl' : 'bg-gradient-to-b from-[color-mix(in_srgb,var(--k-wine)_80%,transparent)] to-transparent'}`
+          scrolled || mega ? 'bg-[#110b0f]/85 shadow-[0_20px_50px_-30px_rgb(0_0_0/0.6)] backdrop-blur-xl' : 'bg-gradient-to-b from-black/55 to-transparent'}`
           }>
 
           <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8">
@@ -232,17 +231,16 @@ export function Header() {
                 <NavLink key={p.to} to={p.to} className={navLink} onMouseEnter={closeMega}>{p.label}</NavLink>
                 )}
               </nav>
-              <button
-                type="button"
-                onClick={cart.openCart}
-                aria-label={`Enquiry list, ${cart.count} pieces`}
-                className="relative grid h-11 w-11 place-items-center rounded-full text-[var(--k-ivory)] transition-colors hover:text-[var(--k-gold-hi)]">
+              {/* a call button keeps the bar balanced on phones, where the nav is folded away */}
+              {phone &&
+              <a
+                href={`tel:${phone.replace(/\s/g, '')}`}
+                aria-label={`Call ${brand.name}`}
+                className="grid h-11 w-11 place-items-center rounded-full text-[var(--k-ivory)] transition-colors hover:text-[var(--k-gold-hi)] lg:hidden">
 
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M6 8h12l-1 12H7L6 8Z" /><path d="M9 8a3 3 0 0 1 6 0" /></svg>
-                {cart.count > 0 &&
-                <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-[var(--k-gold)] px-1 text-[9px] font-bold text-[var(--k-wine)]">{cart.count}</span>
-                }
-              </button>
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+                </a>
+              }
             </div>
           </div>
 

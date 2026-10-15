@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { CartDrawer } from '../CartDrawer';
 import { FloatingContact } from '../FloatingContact';
 import { SeoHead } from '../SeoHead';
 import { ErrorBoundary } from '../ErrorBoundary';
@@ -85,9 +84,6 @@ export default function KamalaSite() {
       </AnimatePresence>
       <ErrorBoundary label="Footer" fallback={null}>
         <Footer />
-      </ErrorBoundary>
-      <ErrorBoundary label="Cart drawer" fallback={null}>
-        <CartDrawer />
       </ErrorBoundary>
       <ErrorBoundary label="Floating contact" fallback={null}>
         <FloatingContact />

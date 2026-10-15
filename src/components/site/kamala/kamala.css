@@ -194,3 +194,6 @@
 .k-marquee-text { font-size: clamp(1.6rem, 3.2vw, 2.8rem); }
 .k-giant { font-size: clamp(4.2rem, 16vw, 14rem); }
 .k-wordmark { font-size: clamp(3rem, 10vw, 10rem); }
+
+/* The shared contact block's heading is replaced by the page hero. */
+.kamala-contact h2:empty { display: none; }

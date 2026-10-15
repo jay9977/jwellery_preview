@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { useCart } from '../../../hooks/useCart';
 import { trackLead } from '../../../utils/leads';
 import { Contact } from '../Contact';
 import { EASE, Eyebrow, Lotus, PageHero, ProductCard, Reveal, RiseText, TONES, sized, useCatalogue, whatsappHref } from './kit';
@@ -146,7 +145,6 @@ function ZoomImage({ src, alt }: {src: string;alt: string;}) {
 export function PiecePage() {
   const { id = '' } = useParams();
   const { content, products, collectionOf, toneOf, inCollection } = useCatalogue();
-  const cart = useCart();
   const p = products.find((x) => x.id === id);
   const specs = useMemo(() => (p?.specs ?? '').split('\n').map((l) => l.split(':')).filter((r) => r.length >= 2).map(([k, ...v]) => [k.trim(), v.join(':').trim()]), [p?.specs]);
   if (!p) return <NotFound />;
@@ -193,11 +191,10 @@ export function PiecePage() {
                   Enquire on WhatsApp
                 </a>
               }
-              <button type="button" onClick={() => {cart.addItem(p);trackLead('enquiry', `Added ${p.name} to enquiry list`, { interest: p.name });}} className="k-btn k-btn-line on-light justify-center text-[var(--k-wine)]">
-                Add to enquiry list
-              </button>
+              <Link to="/contact" className="k-btn k-btn-line on-light justify-center text-[var(--k-wine)]">
+                Book a private viewing
+              </Link>
             </div>
-            <Link to="/contact" className="k-link mt-6 inline-block text-sm font-semibold text-[var(--k-ruby)]">Book a private viewing →</Link>
 
             {badges.length > 0 &&
             <ul className="mt-10 grid grid-cols-2 gap-3 text-xs text-[color-mix(in_srgb,var(--k-ink)_65%,transparent)]">
@@ -404,7 +401,7 @@ export function ContactPage() {
     <>
       <PageHero eyebrow="Visit the house" title="We would love to meet you" intro={c?.subtitle} tone={TONES[4]} />
       {/* The shared contact block keeps every enquiry flowing into the leads desk. */}
-      {c && <div className="kamala-contact"><Contact data={{ ...c, mapEmbedUrl: '' }} /></div>}
+      {c && <div className="kamala-contact"><Contact data={{ ...c, eyebrow: '', title: '', subtitle: '', mapEmbedUrl: '' }} /></div>}
       {map &&
       <section className="bg-[var(--k-ivory)] px-5 pb-24 sm:px-8">
           <div className="mx-auto max-w-7xl overflow-hidden rounded-[28px] border border-[color-mix(in_srgb,var(--k-ink)_10%,transparent)]">

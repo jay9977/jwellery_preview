@@ -79,9 +79,11 @@ function HeroStory() {
           <motion.img src={sized(slide.image, 2000)} alt={slide.title} style={{ opacity: reduce ? 1 : modelOpacity, scale: reduce ? 1 : modelScale }} className="absolute inset-0 h-full w-full object-cover" />
           }
           {jewel && !reduce &&
-          <motion.div style={{ opacity: jewelOpacity, scale: jewelScale }} className="absolute inset-0">
+          <motion.div
+            style={{ opacity: jewelOpacity, scale: jewelScale, top: `${narrow ? 20 : 16}%`, bottom: `${narrow ? 22 : 9}%`, left: `${sideInset}%`, right: `${sideInset}%` }}
+            className="absolute">
               <motion.img
-              src={sized(jewel.image, 1400)}
+              src={sized(jewel.image, 1200)}
               alt={jewel.name}
               initial={{ scale: 1.3, filter: 'blur(12px)' }}
               animate={{ scale: 1, filter: 'blur(0px)' }}
@@ -239,9 +241,9 @@ function CollectionsRail() {
   const pinned = distance > 0 && !reduce;
 
   return (
-    <section ref={ref} style={pinned ? { height: `calc(100vh + ${distance}px)` } : undefined} className="relative bg-[var(--k-ink)]">
+    <section ref={ref} style={pinned ? { height: `calc(100vh + ${distance}px)` } : undefined} className="relative bg-[#110b0f]">
       <div className={pinned ? 'sticky top-0 flex h-screen items-center overflow-hidden' : 'py-20'}>
-        <motion.div ref={track} style={pinned ? { x } : undefined} className={`flex gap-6 px-5 sm:px-8 ${pinned ? '' : 'k-no-scrollbar snap-x snap-mandatory overflow-x-auto'}`}>
+        <motion.div ref={track} style={pinned ? { x } : undefined} className={`flex gap-6 px-5 sm:px-8 ${pinned ? '' : 'k-no-scrollbar snap-x snap-mandatory scroll-px-5 overflow-x-auto sm:scroll-px-8'}`}>
           <div className="flex w-[78vw] shrink-0 snap-start flex-col justify-center pr-6 text-[var(--k-ivory)] sm:w-[46vw] lg:w-[30vw]">
             <Eyebrow className="text-[var(--k-gold-hi)]">The collections</Eyebrow>
             <RiseText text="Every piece, a world of its own" className="k-display mt-6 k-h2-lg" />
@@ -292,12 +294,12 @@ function SignaturePieces() {
   return (
     <section className="bg-[var(--k-ivory)] px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-8">
           <div>
             <Eyebrow className="text-[var(--k-ruby)]">{featured.eyebrow || 'Signature pieces'}</Eyebrow>
             <RiseText text={featured.title || 'Made to be remembered'} className="k-display mt-5 max-w-2xl k-h2" />
           </div>
-          <div role="tablist" aria-label="Filter by collection" className="k-no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:flex-wrap lg:justify-end lg:px-0">
+          <div role="tablist" aria-label="Filter by collection" className="k-no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0">
             {[{ id: 'all', title: 'All' }, ...collections].map((c) =>
             <button
               key={c.id}
@@ -380,7 +382,7 @@ function BridalEdit() {
   const promo = content.sections.promo;
   const bridal = collections.find((c) => /bridal/i.test(c.title));
   // A bright, warm photograph reads through the letters; a dark one turns them black.
-  const image = content.sections.hero.slides[1]?.image || content.sections.editorial?.image || promo?.image || '';
+  const image = content.sections.hero.slides[0]?.image || content.sections.editorial?.image || promo?.image || '';
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const pos = useTransform(scrollYProgress, [0, 1], ['50% 20%', '50% 80%']);
