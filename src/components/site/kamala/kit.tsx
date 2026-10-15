@@ -21,7 +21,12 @@ export type Tone = (typeof TONES)[number];
 /** A sized copy of an Unsplash photo; other URLs pass through untouched. */
 export function sized(url: string, width: number): string {
   if (!url || !url.includes('images.unsplash.com')) return url;
-  return /[?&]w=\d+/.test(url) ? url.replace(/([?&])w=\d+/, `$1w=${width}`) : `${url}${url.includes('?') ? '&' : '?'}w=${width}`;
+  const w = Number(url.match(/[?&]w=(\d+)/)?.[1]);
+  const h = Number(url.match(/[?&]h=(\d+)/)?.[1]);
+  let out = w ? url.replace(/([?&])w=\d+/, `$1w=${width}`) : `${url}${url.includes('?') ? '&' : '?'}w=${width}`;
+  // A cropped photo (w and h) keeps its shape, so its focal point stays where it was set.
+  if (w && h) out = out.replace(/([?&])h=\d+/, `$1h=${Math.round(h * width / w)}`);
+  return out;
 }
 
 /** The site's catalogue, grouped the way every page needs it. */
