@@ -61,7 +61,7 @@ function HeroStory() {
 
   return (
     <section ref={ref} className={reduce ? 'relative' : 'relative h-[280vh]'} aria-label="Introduction">
-      <div className="sticky top-0 h-[100svh] overflow-hidden" style={{ background: 'radial-gradient(120% 90% at 50% 40%, #12554c 0%, #0b2f2b 38%, #2a0816 78%, #1a0510 100%)' }}>
+      <div className="sticky top-0 h-[100svh] overflow-hidden" style={{ background: 'radial-gradient(120% 90% at 50% 40%, #5a2470 0%, #33124a 38%, #2a0816 78%, #1a0510 100%)' }}>
         {/* slow-turning gold lotus rings behind the arch */}
         <motion.div style={{ rotate: ringRotate }} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden>
           <div className="h-[130vmin] w-[130vmin] rounded-full border border-[color-mix(in_srgb,var(--k-gold)_20%,transparent)]" />
@@ -340,7 +340,7 @@ function HeritageTeaser() {
   const y = useTransform(scrollYProgress, [0, 1], ['-12%', '12%']);
   if (!ed?.visible) return null;
   return (
-    <section ref={ref} className="relative overflow-hidden bg-[var(--k-emerald)] px-5 py-28 text-[#f3efe4] sm:px-8 sm:py-36">
+    <section ref={ref} className="relative overflow-hidden bg-[var(--k-plum)] px-5 py-20 text-[#f6eefa] sm:px-8 sm:py-28">
       <Lotus className="pointer-events-none absolute -left-24 bottom-0 w-[34rem] text-[var(--k-gold)] opacity-10" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
         <div className="relative mx-auto w-full max-w-md">
@@ -349,7 +349,7 @@ function HeritageTeaser() {
               <motion.img src={sized(ed.image, 1100)} alt={ed.title} style={{ y, scale: 1.25 }} className="h-full w-full object-cover" />
             </div>
           </div>
-          <Lotus className="absolute -bottom-8 left-1/2 w-20 -translate-x-1/2 bg-[var(--k-emerald)] px-2 text-[var(--k-gold-hi)]" />
+          <Lotus className="absolute -bottom-8 left-1/2 w-20 -translate-x-1/2 bg-[var(--k-plum)] px-2 text-[var(--k-gold-hi)]" />
         </div>
         <div>
           <Eyebrow className="text-[var(--k-gold-hi)]">{ed.eyebrow}</Eyebrow>

@@ -54,7 +54,7 @@ export default function KamalaSite() {
       }}>
 
       <SeoHead seo={content.seo} siteName={content.brand.name} />
-      <Intro name={content.brand.name} />
+      <Intro name={content.brand.name} logo={content.brand.logo} />
       <Cursor />
       <div aria-hidden className="k-grain" />
       <ErrorBoundary label="Header" fallback={null}>

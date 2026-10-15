@@ -8,7 +8,7 @@ import { EASE, Lotus, TONES, sized, useCatalogue, whatsappHref } from './kit';
 const INTRO_KEY = 'kamala.intro.seen';
 
 /** The lotus draws itself in gold, the name rises, then the doors open. Once per visit. */
-export function Intro({ name }: {name: string;}) {
+export function Intro({ name, logo }: {name: string;logo?: string;}) {
   const reduce = useReducedMotion();
   const [show, setShow] = useState(() => {
     try {
@@ -23,7 +23,7 @@ export function Intro({ name }: {name: string;}) {
       window.sessionStorage.setItem(INTRO_KEY, '1');
     } catch {
       /* private mode: the intro simply plays again next time */}
-    const t = window.setTimeout(() => setShow(false), 2300);
+    const t = window.setTimeout(() => setShow(false), logo ? 2700 : 2300);
     return () => window.clearTimeout(t);
   }, [show]);
 
@@ -34,7 +34,7 @@ export function Intro({ name }: {name: string;}) {
           <motion.div className="absolute inset-x-0 top-0 h-1/2 bg-[var(--k-wine)]" exit={{ y: '-100%' }} transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }} />
           <motion.div className="absolute inset-x-0 bottom-0 h-1/2 bg-[var(--k-wine)]" exit={{ y: '100%' }} transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }} />
           <motion.div className="relative flex flex-col items-center text-[var(--k-gold-hi)]" exit={{ opacity: 0, scale: 1.08 }} transition={{ duration: 0.5 }}>
-            <Lotus draw className="w-28 sm:w-36" strokeWidth={1} />
+            {logo ? <LogoGrow src={logo} /> : <Lotus draw className="w-28 sm:w-36" strokeWidth={1} />}
             <motion.p
             initial={{ opacity: 0, y: 18, letterSpacing: '0.6em' }}
             animate={{ opacity: 1, y: 0, letterSpacing: '0.34em' }}
@@ -47,6 +47,35 @@ export function Intro({ name }: {name: string;}) {
         </motion.div>
       }
     </AnimatePresence>);
+
+}
+
+/** The store's own emblem, filled with gold from the base up, then a light passes over it. */
+function LogoGrow({ src }: {src: string;}) {
+  const mask = {
+    WebkitMaskImage: `url(${src})`,
+    maskImage: `url(${src})`,
+    WebkitMaskSize: 'contain',
+    maskSize: 'contain',
+    WebkitMaskRepeat: 'no-repeat',
+    maskRepeat: 'no-repeat',
+    WebkitMaskPosition: 'center',
+    maskPosition: 'center'
+  } as const;
+  return (
+    <div className="relative h-36 w-32 sm:h-44 sm:w-40">
+      <div aria-hidden className="absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgb(241_213_149/0.22),transparent)]" />
+      {/* the outline of the emblem, faint, so the gold appears to fill it */}
+      <motion.div aria-hidden className="absolute inset-0 bg-[var(--k-gold)]" style={mask} initial={{ opacity: 0 }} animate={{ opacity: 0.18 }} transition={{ duration: 0.5 }} />
+      <motion.div
+        aria-hidden
+        className="absolute inset-0"
+        style={{ ...mask, backgroundImage: 'linear-gradient(100deg, #9c7533 0%, #e9c983 30%, #fff4d2 46%, #c9a35b 60%, #8a6427 100%)', backgroundSize: '260% 100%' }}
+        initial={{ clipPath: 'inset(100% 0 0 0)', scale: 0.86, backgroundPosition: '100% 0' }}
+        animate={{ clipPath: 'inset(0% 0 0 0)', scale: 1, backgroundPosition: '0% 0' }}
+        transition={{ duration: 1.5, delay: 0.25, ease: [0.65, 0, 0.35, 1], backgroundPosition: { duration: 1.4, delay: 1.5, ease: 'easeInOut' } }} />
+
+    </div>);
 
 }
 
