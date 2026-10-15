@@ -830,6 +830,20 @@ function EditClient({
   const [photoBusy, setPhotoBusy] = useState(false);
   const [photoNote, setPhotoNote] = useState('');
 
+  const [lockBusy, setLockBusy] = useState(false);
+  const [lockError, setLockError] = useState('');
+  async function toggleLock() {
+    setLockBusy(true);
+    setLockError('');
+    try {
+      onSaved(await updateTenant(backend, tenant.id, { locked: !tenant.locked }));
+    } catch (err) {
+      setLockError(err instanceof Error ? err.message : 'Could not change the lock.');
+    } finally {
+      setLockBusy(false);
+    }
+  }
+
   const [copyBusy, setCopyBusy] = useState(false);
   const [copyNote, setCopyNote] = useState('');
   async function newCopy() {
@@ -1003,14 +1017,38 @@ function EditClient({
           </button>
         </div>
 
-        <section className="rounded-xl border border-stone-200 bg-white p-4">
+        <section className={`rounded-xl border p-4 ${tenant.locked ? 'border-amber-300 bg-amber-50' : 'border-stone-200 bg-white'}`}>
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <h3 className="text-sm font-medium text-stone-900">{tenant.locked ? 'Website locked' : 'Lock this website'}</h3>
+              <p className="mt-1 text-xs text-stone-500">
+                {tenant.locked ?
+                'Nothing can change it — not the editor, a reset, new photos or rewritten text. Unlock to make changes.' :
+                'Freeze the website exactly as it is now, so no edit, reset, new photos or rewritten text can change it.'}
+              </p>
+            </div>
+            <button
+              type="button"
+              disabled={lockBusy}
+              aria-pressed={tenant.locked}
+              onClick={() => void toggleLock()}
+              className={tenant.locked ? btnGhost : btnPrimary}>
+
+              {lockBusy && <Loader2Icon className="h-3.5 w-3.5 animate-spin" />}
+              {tenant.locked ? 'Unlock' : 'Lock website'}
+            </button>
+          </div>
+          {lockError && <p className="mt-2 text-xs text-red-600">{lockError}</p>}
+        </section>
+
+        <section className={`rounded-xl border border-stone-200 bg-white p-4 ${tenant.locked ? 'pointer-events-none opacity-50' : ''}`} aria-disabled={tenant.locked}>
           <h3 className="text-sm font-medium text-stone-900">Text &amp; photos</h3>
           <p className="mt-1 text-xs text-stone-500">
             Rewrite every headline, product name, article and FAQ with a fresh mix for this business. Text the client
             edited is replaced too; photos and design stay.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <button type="button" disabled={copyBusy} onClick={() => void newCopy()} className={btnGhost}>
+            <button type="button" disabled={copyBusy || tenant.locked} onClick={() => void newCopy()} className={btnGhost}>
               {copyBusy ? <Loader2Icon className="h-3.5 w-3.5 animate-spin" /> : <SparklesIcon className="h-3.5 w-3.5" />}
               Rewrite text
             </button>
@@ -1021,7 +1059,7 @@ function EditClient({
             replaced too.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <button type="button" disabled={photoBusy} onClick={() => void newPhotos()} className={btnGhost}>
+            <button type="button" disabled={photoBusy || tenant.locked} onClick={() => void newPhotos()} className={btnGhost}>
               {photoBusy ? <Loader2Icon className="h-3.5 w-3.5 animate-spin" /> : <SparklesIcon className="h-3.5 w-3.5" />}
               Get new photos
             </button>
