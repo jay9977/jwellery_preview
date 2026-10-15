@@ -10,9 +10,9 @@ export const EASE = [0.22, 1, 0.36, 1] as const;
 /** Each collection wears its own colour, so the site is never one tone. */
 export const TONES = [
 { bg: '#4a0d24', fg: '#fbf5ec', accent: '#e7c27d' }, // wine
-{ bg: '#3a1446', fg: '#f6eefa', accent: '#e7c27d' }, // deep plum
+{ bg: '#0f1a33', fg: '#f2f4fa', accent: '#e7c27d' }, // midnight navy
 { bg: '#6b4513', fg: '#fbf1de', accent: '#f3cf86' }, // turmeric bronze
-{ bg: '#15234a', fg: '#eef0f7', accent: '#d9c08a' }, // sapphire
+{ bg: '#2b2f38', fg: '#f1f2f5', accent: '#dfe3ea' }, // platinum charcoal
 { bg: '#97295a', fg: '#fff4f7', accent: '#f6d38e' }, // ruby
 { bg: '#efc3cf', fg: '#3a0a1c', accent: '#97295a' } // lotus
 ];
