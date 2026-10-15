@@ -143,8 +143,8 @@ export function Header() {
     <>
       <header className={`fixed inset-x-0 top-0 ${menu ? 'z-[65]' : 'z-50'}`} onMouseLeave={closeMega}>
         {announcement?.visible && announcement.message &&
-        <div className={`overflow-hidden bg-[var(--k-gold)] text-[var(--k-wine)] transition-[height] duration-500 ${scrolled ? 'h-0' : 'h-8'}`}>
-            <div className="k-marquee-host flex h-8 items-center">
+        <div className={`overflow-hidden bg-[var(--k-gold)] text-[var(--k-wine)] transition-[height] duration-500 ${scrolled ? 'h-0' : 'h-7'}`}>
+            <div className="k-marquee-host flex h-7 items-center">
               <div className="k-marquee" style={{ ['--k-marquee-speed' as string]: '30s' }}>
                 {Array.from({ length: 8 }).map((_, i) =>
               <span key={i} className="k-eyebrow flex items-center gap-6 whitespace-nowrap px-6 text-[10px]">
@@ -161,7 +161,7 @@ export function Header() {
           scrolled || mega ? 'bg-[color-mix(in_srgb,var(--k-wine)_92%,transparent)] shadow-[0_20px_50px_-30px_rgb(0_0_0/0.6)] backdrop-blur-xl' : 'bg-gradient-to-b from-[color-mix(in_srgb,var(--k-wine)_80%,transparent)] to-transparent'}`
           }>
 
-          <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8">
+          <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8">
             <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
               <button
                 type="button"
@@ -192,7 +192,7 @@ export function Header() {
 
             <Link to="/" aria-label={`${brand.name} home`} className="relative z-[70] justify-self-center">
               {brand.headerLogo ?
-              <img src={brand.headerLogo} alt={brand.name} className={`w-auto transition-[height] duration-500 ${scrolled ? 'h-10' : 'h-12 sm:h-14'}`} /> :
+              <img src={brand.headerLogo} alt={brand.name} className={`w-auto transition-[height] duration-500 ${scrolled ? 'h-9' : 'h-10 sm:h-11'}`} /> :
               <span className="k-display text-2xl text-[var(--k-ivory)] sm:text-3xl">{brand.name}</span>
               }
             </Link>
@@ -242,7 +242,7 @@ export function Header() {
                         className="group flex items-center gap-4 py-1.5">
 
                             <span className="h-2.5 w-2.5 rounded-full transition-transform duration-500 group-hover:scale-150" style={{ background: toneOf(c.id).bg }} />
-                            <span className={`k-display text-[2rem] leading-none transition-[color,transform] duration-500 group-hover:translate-x-2 ${hovered === i ? 'text-[var(--k-ruby)]' : ''}`}>{c.title}</span>
+                            <span className={`k-display text-[1.6rem] leading-none transition-[color,transform] duration-500 group-hover:translate-x-2 ${hovered === i ? 'text-[var(--k-ruby)]' : ''}`}>{c.title}</span>
                           </Link>
                         </li>
                     )}
@@ -375,7 +375,7 @@ export function Footer() {
         </div>
       </div>
       <div className="relative mt-20 select-none px-3 text-center" aria-hidden>
-        <p className="k-display k-gold-text whitespace-nowrap text-[clamp(3.2rem,13vw,13rem)] leading-[0.85]">{brand.name.replace(/jewellers?$/i, '').trim() || brand.name}</p>
+        <p className="k-display k-gold-text whitespace-nowrap k-wordmark leading-[0.85]">{brand.name.replace(/jewellers?$/i, '').trim() || brand.name}</p>
       </div>
       <div className="mx-auto flex max-w-7xl flex-col gap-2 border-t border-[color-mix(in_srgb,var(--k-ink)_10%,transparent)] px-5 py-6 text-xs text-[color-mix(in_srgb,var(--k-ink)_50%,transparent)] sm:flex-row sm:justify-between sm:px-8">
         <p>{footer.copyright}</p>

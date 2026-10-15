@@ -79,12 +79,12 @@ export function CollectionPage() {
   const next = collections[(index + 1) % collections.length];
   return (
     <>
-      <section className="relative overflow-hidden pt-20" style={{ background: tone.bg, color: tone.fg }}>
+      <section className="relative overflow-hidden pt-16" style={{ background: tone.bg, color: tone.fg }}>
         <div className="mx-auto grid max-w-7xl items-end gap-10 px-5 pb-16 pt-16 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:pb-0">
           <div className="pb-6 lg:pb-24">
             <Link to="/collections" className="k-eyebrow text-[10px] opacity-70 hover:opacity-100">← All collections</Link>
-            <p className="k-display mt-10 text-6xl opacity-25">{String(index + 1).padStart(2, '0')}</p>
-            <RiseText as="h1" text={c.title} className="k-display mt-2 text-[clamp(3.2rem,9vw,8rem)]" />
+            <p className="k-display mt-8 text-5xl opacity-25">{String(index + 1).padStart(2, '0')}</p>
+            <RiseText as="h1" text={c.title} className="k-display mt-2 k-h1" />
             <Reveal delay={0.25}><p className="k-italic mt-6 max-w-md text-2xl" style={{ color: tone.accent }}>{c.caption}</p></Reveal>
             <Reveal delay={0.35}><p className="mt-6 text-sm opacity-60">{pieces.length} pieces · Price on request · Visit or video call</p></Reveal>
           </div>
@@ -108,7 +108,7 @@ export function CollectionPage() {
       {next && next.id !== c.id &&
       <Link to={`/collections/${next.id}`} data-cursor="view" className="group relative block overflow-hidden px-5 py-24 text-center sm:px-8" style={{ background: toneOf(next.id).bg, color: toneOf(next.id).fg }}>
           <p className="k-eyebrow opacity-70">Next collection</p>
-          <p className="k-display mt-5 text-[clamp(3rem,8vw,7rem)] transition-transform duration-700 group-hover:scale-105">{next.title}</p>
+          <p className="k-display mt-5 k-h1 transition-transform duration-700 group-hover:scale-105">{next.title}</p>
         </Link>
       }
     </>);
@@ -159,9 +159,10 @@ export function PiecePage() {
 
   return (
     <>
-      <section className="bg-[var(--k-ivory)] px-5 pb-24 pt-32 sm:px-8 sm:pt-36">
+      <section className="bg-[var(--k-ivory)] px-5 pb-20 pt-28 sm:px-8 sm:pt-32">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
-          <Reveal y={20}>
+          {/* never taller than the screen: the whole piece is visible without scrolling */}
+          <Reveal y={20} className="mx-auto w-full max-w-[min(100%,calc((100svh-10rem)*0.8))]">
             <ZoomImage src={p.image} alt={p.name} />
           </Reveal>
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -170,9 +171,9 @@ export function PiecePage() {
               {collection && <> / <Link to={`/collections/${collection.id}`} className="k-link">{collection.title}</Link></>}
             </nav>
             {p.badge && <span className="mt-6 inline-block rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em]" style={{ background: tone.bg, color: tone.accent }}>{p.badge}</span>}
-            <RiseText as="h1" text={p.name} className="k-display mt-5 text-[clamp(2.6rem,5vw,4.4rem)]" />
+            <RiseText as="h1" text={p.name} className="k-display mt-5 k-h3" />
             <p className="mt-3 text-[color-mix(in_srgb,var(--k-ink)_65%,transparent)]">{p.metal}</p>
-            <p className="k-italic mt-6 text-3xl text-[var(--k-ruby)]">{p.price || 'Price on request'}</p>
+            <p className="k-italic mt-5 text-2xl text-[var(--k-ruby)]">{p.price || 'Price on request'}</p>
             {p.compareAt && <p className="text-sm text-[color-mix(in_srgb,var(--k-ink)_45%,transparent)] line-through">{p.compareAt}</p>}
 
             {specs.length > 0 &&
@@ -212,7 +213,7 @@ export function PiecePage() {
       <section className="bg-[var(--k-silk)] px-5 py-24 sm:px-8">
           <div className="mx-auto max-w-7xl">
             <Eyebrow className="text-[var(--k-ruby)]">You may also love</Eyebrow>
-            <RiseText text={collection ? `More from ${collection.title}` : 'More pieces'} className="k-display mt-5 text-[clamp(2.2rem,4vw,3.6rem)]" />
+            <RiseText text={collection ? `More from ${collection.title}` : 'More pieces'} className="k-display mt-5 k-h2" />
             <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 lg:grid-cols-4">
               {related.map((r, i) => <ProductCard key={r.id} product={r} index={i} />)}
             </div>
@@ -245,15 +246,15 @@ export function BridalPage() {
         <div className="relative flex h-full flex-col items-center justify-end px-5 pb-20 text-center">
           <Lotus draw className="w-16 text-[var(--k-gold-hi)]" />
           <p className="k-eyebrow mt-6 text-[var(--k-gold-hi)]">The bridal edit</p>
-          <RiseText as="h1" text={bridalCollection?.caption || 'For the day you will remember forever'} className="k-display mt-5 max-w-5xl text-[clamp(2.6rem,6.5vw,6.2rem)]" />
+          <RiseText as="h1" text={bridalCollection?.caption || 'For the day you will remember forever'} className="k-display mt-5 max-w-5xl k-h1" />
         </div>
       </section>
-      <section className="bg-[var(--k-ivory)] px-5 py-24 sm:px-8 sm:py-32">
+      <section className="bg-[var(--k-ivory)] px-5 py-20 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <Eyebrow className="text-[var(--k-ruby)]">The trousseau</Eyebrow>
-              <RiseText text="Sets made for the mandap" className="k-display mt-5 text-[clamp(2.4rem,4.6vw,4.2rem)]" />
+              <RiseText text="Sets made for the mandap" className="k-display mt-5 k-h2" />
               <p className="mt-6 max-w-sm leading-relaxed text-[color-mix(in_srgb,var(--k-ink)_65%,transparent)]">Come with your family, your outfit and your ideas. We will sit with you, show you every piece, and make changes to suit you.</p>
               <Link to="/contact" className="k-btn k-btn-ruby mt-10">Book a bridal appointment</Link>
             </div>
@@ -267,7 +268,7 @@ export function BridalPage() {
       <section className="bg-[var(--k-blush)] px-5 py-24 sm:px-8">
           <div className="mx-auto max-w-7xl">
             <Eyebrow className="text-[var(--k-ruby)]">To complete the look</Eyebrow>
-            <RiseText text="Pieces brides pair with their set" className="k-display mt-5 text-[clamp(2.2rem,4vw,3.6rem)]" />
+            <RiseText text="Pieces brides pair with their set" className="k-display mt-5 k-h2" />
             <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 lg:grid-cols-4">
               {more.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
             </div>
@@ -290,7 +291,7 @@ export function HeritagePage() {
   return (
     <>
       <PageHero eyebrow={ed?.eyebrow || 'Our story'} title={ed?.title || content.brand.name} intro={content.footer.about} tone={TONES[1]} image={ed?.image} />
-      <section className="bg-[var(--k-ivory)] px-5 py-24 sm:px-8 sm:py-32">
+      <section className="bg-[var(--k-ivory)] px-5 py-20 sm:px-8 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
           <Reveal>
             <div className="k-arch mx-auto aspect-[3/4] w-full max-w-md overflow-hidden border border-[var(--k-gold)] p-2">
@@ -304,10 +305,10 @@ export function HeritagePage() {
         </div>
       </section>
       {trust?.visible && trust.items.length > 0 &&
-      <section className="bg-[var(--k-wine)] px-5 py-24 text-[var(--k-ivory)] sm:px-8 sm:py-32">
+      <section className="bg-[var(--k-wine)] px-5 py-24 text-[var(--k-ivory)] sm:px-8 sm:py-24">
           <div className="mx-auto max-w-7xl">
-            <RiseText text={trust.title} className="k-display max-w-3xl text-[clamp(2.4rem,4.6vw,4.2rem)]" />
-            <div className="mt-16 grid gap-px overflow-hidden rounded-[24px] bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            <RiseText text={trust.title} className="k-display max-w-3xl k-h2" />
+            <div className="mt-12 grid gap-px overflow-hidden rounded-[24px] bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
               {trust.items.map((t, i) =>
             <Reveal key={t.id} delay={i * 0.08} className="bg-[var(--k-wine)] p-8">
                   <span className="k-display text-5xl text-[color-mix(in_srgb,var(--k-gold-hi)_40%,transparent)]">{String(i + 1).padStart(2, '0')}</span>
@@ -320,11 +321,11 @@ export function HeritagePage() {
         </section>
       }
       {faq?.visible && faq.items.length > 0 &&
-      <section className="bg-[var(--k-ivory)] px-5 py-24 sm:px-8 sm:py-32">
+      <section className="bg-[var(--k-ivory)] px-5 py-20 sm:px-8 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
               <Eyebrow className="text-[var(--k-ruby)]">{faq.eyebrow}</Eyebrow>
-              <RiseText text={faq.title} className="k-display mt-5 text-[clamp(2.2rem,4vw,3.6rem)]" />
+              <RiseText text={faq.title} className="k-display mt-5 k-h2" />
             </div>
             <ul className="divide-y divide-[color-mix(in_srgb,var(--k-ink)_10%,transparent)] border-y border-[color-mix(in_srgb,var(--k-ink)_10%,transparent)]">
               {faq.items.map((q) =>
@@ -368,7 +369,7 @@ export function JournalPage() {
                 <div className="k-shine aspect-[4/3] overflow-hidden rounded-[28px]"><img src={sized(lead.image, 1200)} alt={lead.title} className="h-full w-full object-cover" /></div>
                 <div>
                   <p className="k-eyebrow text-[10px] text-[var(--k-ruby)]">{lead.category} · {lead.date} · {lead.readTime}</p>
-                  <h2 className="k-display mt-5 text-[clamp(2.2rem,4vw,3.6rem)]">{lead.title}</h2>
+                  <h2 className="k-display mt-5 k-h2">{lead.title}</h2>
                   <p className="mt-5 leading-relaxed text-[color-mix(in_srgb,var(--k-ink)_65%,transparent)]">{lead.excerpt}</p>
                 </div>
               </article>

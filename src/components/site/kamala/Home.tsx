@@ -100,7 +100,7 @@ function HeroStory() {
           initial={{ opacity: 0, x: i ? 60 : -60 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1.4, delay: 0.9 + i * 0.15, ease: EASE }}
-          className={`absolute top-[34%] w-[13vw] max-w-[220px] ${i ? 'right-[8%]' : 'left-[8%]'}`}>
+          className={`absolute top-[30%] w-[10vw] max-w-[170px] ${i ? 'right-[8%]' : 'left-[8%]'}`}>
 
             <div className="k-arch-sm aspect-[3/4] overflow-hidden border border-[color-mix(in_srgb,var(--k-gold)_50%,transparent)] p-1.5">
               <img src={sized(piece.image, 500)} alt={piece.name} className="k-arch-sm h-full w-full object-cover" />
@@ -116,7 +116,7 @@ function HeroStory() {
               {slide.eyebrow}
             </motion.p>
           }
-          <h1 className="k-display text-[clamp(2.5rem,7.4vw,7.6rem)] drop-shadow-[0_10px_40px_rgb(0_0_0/0.45)]" aria-label={words.join(' ')}>
+          <h1 className="k-display k-hero-title drop-shadow-[0_10px_40px_rgb(0_0_0/0.45)]" aria-label={words.join(' ')}>
             {words.map((w, i) =>
             <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.1em] align-bottom">
                 <motion.span
@@ -170,12 +170,12 @@ function NameBand() {
   const names = collections.map((c) => c.title);
   if (!names.length) return null;
   return (
-    <div className="k-marquee-host overflow-hidden bg-[var(--k-ruby)] py-7 text-[var(--k-ivory)]">
+    <div className="k-marquee-host overflow-hidden bg-[var(--k-ruby)] py-5 text-[var(--k-ivory)]">
       <motion.div style={{ skewX: skew }}>
         <div className="k-marquee" style={{ ['--k-marquee-speed' as string]: '45s' }}>
           {[...names, ...names, ...names, ...names].map((n, i) =>
           <span key={i} className="flex items-center">
-              <span className={`k-display whitespace-nowrap px-8 text-[clamp(2.2rem,5vw,4.5rem)] ${i % 2 ? 'k-italic text-[var(--k-gold-hi)]' : ''}`}>{n}</span>
+              <span className={`k-display whitespace-nowrap px-8 k-marquee-text ${i % 2 ? 'k-italic text-[var(--k-gold-hi)]' : ''}`}>{n}</span>
               <Lotus className="w-10 text-[var(--k-gold-hi)]" />
             </span>
           )}
@@ -195,9 +195,9 @@ function Statement() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.45'] });
   const words = text.split(' ');
   return (
-    <section className="relative bg-[var(--k-ivory)] px-5 py-28 sm:px-8 sm:py-40">
+    <section className="relative bg-[var(--k-ivory)] px-5 py-20 sm:px-8 sm:py-28">
       <Lotus className="mx-auto w-16 text-[var(--k-gold)]" />
-      <p ref={ref} className="k-display mx-auto mt-10 max-w-5xl text-center text-[clamp(1.9rem,4.4vw,3.9rem)] leading-[1.12]">
+      <p ref={ref} className="k-display mx-auto mt-10 max-w-5xl text-center k-statement leading-[1.12]">
         {words.map((w, i) => <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} italic={i % 7 === 3}>{w}</Word>)}
       </p>
       <Reveal className="mt-12 flex justify-center">
@@ -242,9 +242,9 @@ function CollectionsRail() {
     <section ref={ref} style={pinned ? { height: `calc(100vh + ${distance}px)` } : undefined} className="relative bg-[var(--k-ink)]">
       <div className={pinned ? 'sticky top-0 flex h-screen items-center overflow-hidden' : 'py-20'}>
         <motion.div ref={track} style={pinned ? { x } : undefined} className={`flex gap-6 px-5 sm:px-8 ${pinned ? '' : 'k-no-scrollbar snap-x snap-mandatory overflow-x-auto'}`}>
-          <div className="flex w-[78vw] shrink-0 snap-start flex-col justify-center pr-6 text-[var(--k-ivory)] sm:w-[46vw] lg:w-[34vw]">
+          <div className="flex w-[78vw] shrink-0 snap-start flex-col justify-center pr-6 text-[var(--k-ivory)] sm:w-[46vw] lg:w-[30vw]">
             <Eyebrow className="text-[var(--k-gold-hi)]">The collections</Eyebrow>
-            <RiseText text="Every piece, a world of its own" className="k-display mt-6 text-[clamp(2.6rem,5vw,4.8rem)]" />
+            <RiseText text="Every piece, a world of its own" className="k-display mt-6 k-h2-lg" />
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/60">From the bridal trousseau to the gold you wear every day — each collection has its own colour, its own craft.</p>
             <Link to="/collections" className="k-btn k-btn-gold mt-9 self-start">See all pieces</Link>
           </div>
@@ -255,18 +255,18 @@ function CollectionsRail() {
                 key={c.id}
                 to={`/collections/${c.id}`}
                 data-cursor="view"
-                className="group relative flex h-[72vh] max-h-[640px] w-[78vw] shrink-0 snap-start flex-col overflow-hidden rounded-[28px] p-6 sm:w-[46vw] lg:w-[30vw]"
+                className="group relative flex h-[64vh] max-h-[560px] w-[78vw] shrink-0 snap-start flex-col overflow-hidden rounded-[28px] p-6 sm:w-[46vw] lg:w-[26vw]"
                 style={{ background: tone.bg, color: tone.fg }}>
 
                 <div className="flex items-start justify-between">
-                  <span className="k-display text-5xl opacity-30">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="k-display text-4xl opacity-30">{String(i + 1).padStart(2, '0')}</span>
                   <span className="k-eyebrow text-[10px] opacity-70">{inCollection(c.id).length} pieces</span>
                 </div>
                 <div className="relative mx-auto mt-4 w-[78%] flex-1 overflow-hidden rounded-t-[999px] border p-2" style={{ borderColor: `${tone.accent}80` }}>
                   <img src={sized(c.image, 800)} alt={c.title} loading="lazy" className="h-full w-full rounded-t-[999px] object-cover transition-transform duration-[1.6s] [transition-timing-function:var(--k-ease)] group-hover:scale-110" />
                 </div>
                 <div className="mt-5">
-                  <h3 className="k-display text-[2.2rem] leading-none">{c.title}</h3>
+                  <h3 className="k-display text-[1.8rem] leading-none">{c.title}</h3>
                   <p className="mt-2 line-clamp-2 text-sm opacity-70">{c.caption}</p>
                 </div>
                 <span className="absolute bottom-6 right-6 grid h-11 w-11 place-items-center rounded-full transition-transform duration-500 group-hover:rotate-45" style={{ background: tone.accent, color: tone.bg }} aria-hidden>
@@ -290,12 +290,12 @@ function SignaturePieces() {
   const featured = content.sections.featured;
   const shown = (tab === 'all' ? products.filter((p) => p.badge).concat(products.filter((p) => !p.badge)) : products.filter((p) => p.category === tab)).slice(0, 8);
   return (
-    <section className="bg-[var(--k-ivory)] px-5 py-28 sm:px-8 sm:py-36">
+    <section className="bg-[var(--k-ivory)] px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <Eyebrow className="text-[var(--k-ruby)]">{featured.eyebrow || 'Signature pieces'}</Eyebrow>
-            <RiseText text={featured.title || 'Made to be remembered'} className="k-display mt-5 max-w-2xl text-[clamp(2.5rem,5.4vw,5rem)]" />
+            <RiseText text={featured.title || 'Made to be remembered'} className="k-display mt-5 max-w-2xl k-h2" />
           </div>
           <div role="tablist" aria-label="Filter by collection" className="k-no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:flex-wrap lg:justify-end lg:px-0">
             {[{ id: 'all', title: 'All' }, ...collections].map((c) =>
@@ -312,7 +312,7 @@ function SignaturePieces() {
             )}
           </div>
         </div>
-        <motion.div layout className="mt-16 grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 lg:grid-cols-4">
+        <motion.div layout className="mt-12 grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 lg:grid-cols-4">
           <AnimatePresence mode="popLayout">
             {shown.map((p, i) =>
             <motion.div key={p.id} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.5, ease: EASE }}>
@@ -353,7 +353,7 @@ function HeritageTeaser() {
         </div>
         <div>
           <Eyebrow className="text-[var(--k-gold-hi)]">{ed.eyebrow}</Eyebrow>
-          <RiseText text={ed.title} className="k-display mt-6 text-[clamp(2.4rem,4.6vw,4.4rem)]" />
+          <RiseText text={ed.title} className="k-display mt-6 k-h2" />
           <Reveal delay={0.2}><p className="mt-7 max-w-lg leading-relaxed text-white/70">{ed.body}</p></Reveal>
           {trust?.visible && trust.items.length > 0 &&
           <ul className="mt-12 grid grid-cols-2 gap-x-8 gap-y-7 border-t border-white/10 pt-10">
@@ -391,12 +391,12 @@ function BridalEdit() {
       <motion.h2
         aria-label="Bridal"
         style={{ backgroundImage: `url(${sized(image, 1800)})`, backgroundPosition: pos, scale, backgroundSize: '120% auto', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}
-        className="k-display mx-auto mt-6 select-none text-[clamp(5.5rem,24vw,22rem)] font-bold leading-[0.82] tracking-[-0.04em] [-webkit-text-stroke:1px_rgb(241_213_149/0.35)]">
+        className="k-display mx-auto mt-6 select-none k-giant font-bold leading-[0.82] tracking-[-0.04em] [-webkit-text-stroke:1px_rgb(241_213_149/0.35)]">
 
         Bridal
       </motion.h2>
       <div className="mx-auto mt-10 max-w-xl">
-        <RiseText as="p" text={bridal?.caption || 'For the day you will remember forever'} className="k-italic text-[clamp(1.6rem,3vw,2.4rem)] text-[var(--k-gold-hi)]" />
+        <RiseText as="p" text={bridal?.caption || 'For the day you will remember forever'} className="k-italic k-sub text-[var(--k-gold-hi)]" />
         {promo?.visible && promo.title &&
         <Reveal delay={0.2}>
             <p className="mx-auto mt-6 inline-flex items-center gap-3 rounded-full border border-[color-mix(in_srgb,var(--k-gold-hi)_40%,transparent)] px-5 py-2 text-xs text-white/80">
@@ -425,18 +425,18 @@ function Gallery() {
   const cols = [0, 1, 2].map((c) => g.items.filter((_, i) => i % 3 === c));
   const insta = content.footer.social?.find((s) => s.platform === 'instagram' && s.url);
   return (
-    <section ref={ref} className="overflow-hidden bg-[var(--k-blush)] px-5 py-28 sm:px-8 sm:py-36">
+    <section ref={ref} className="overflow-hidden bg-[var(--k-blush)] px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-7xl">
         <div className="text-center">
           <Eyebrow className="justify-center text-[var(--k-ruby)]">{g.eyebrow}</Eyebrow>
-          <RiseText text={g.title} className="k-display mx-auto mt-5 max-w-3xl text-[clamp(2.4rem,5vw,4.6rem)]" />
+          <RiseText text={g.title} className="k-display mx-auto mt-5 max-w-3xl k-h2" />
           {insta &&
           <a href={insta.url} target="_blank" rel="noreferrer" className="k-link mt-5 inline-block text-sm font-semibold text-[var(--k-ruby)]">
               {g.handle || 'Follow us on Instagram'}
             </a>
           }
         </div>
-        <div className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
+        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
           {cols.map((items, c) =>
           <motion.div key={c} style={{ y: [y1, y2, y3][c] }} className={`space-y-4 sm:space-y-6 ${c === 2 ? 'hidden sm:block' : ''}`}>
               {items.map((it, i) =>
@@ -459,12 +459,12 @@ function JournalTeaser() {
   const j = content.sections.journal;
   if (!j?.visible || !j.items.length) return null;
   return (
-    <section className="bg-[var(--k-ivory)] px-5 py-28 sm:px-8 sm:py-32">
+    <section className="bg-[var(--k-ivory)] px-5 py-28 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="flex items-end justify-between gap-6">
           <div>
             <Eyebrow className="text-[var(--k-ruby)]">{j.eyebrow}</Eyebrow>
-            <RiseText text={j.title} className="k-display mt-5 text-[clamp(2.3rem,4.6vw,4.2rem)]" />
+            <RiseText text={j.title} className="k-display mt-5 k-h2" />
           </div>
           <Link to="/journal" className="k-link hidden shrink-0 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--k-ruby)] sm:block">All stories →</Link>
         </div>
@@ -494,7 +494,7 @@ export function VisitBand() {
     <section className="relative overflow-hidden px-5 py-28 text-center sm:px-8 sm:py-36" style={{ background: `linear-gradient(135deg, ${TONES[4].bg}, ${TONES[0].bg} 60%, #2a0816)` }}>
       <div aria-hidden className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, #f1d595 1px, transparent 0)', backgroundSize: '26px 26px' }} />
       <Lotus className="relative mx-auto w-20 text-[var(--k-gold-hi)]" draw />
-      <RiseText text="Come and see them in person" className="k-display relative mx-auto mt-8 max-w-4xl text-[clamp(2.5rem,6vw,5.6rem)] text-[var(--k-ivory)]" />
+      <RiseText text="Come and see them in person" className="k-display relative mx-auto mt-8 max-w-4xl k-h2-lg text-[var(--k-ivory)]" />
       {c?.address && <Reveal delay={0.2}><p className="relative mx-auto mt-7 max-w-lg text-sm leading-relaxed text-white/70">{c.address}</p></Reveal>}
       <Reveal delay={0.3} className="relative mt-11 flex flex-wrap justify-center gap-3">
         <Link to="/contact" className="k-btn k-btn-gold">Book a private viewing</Link>

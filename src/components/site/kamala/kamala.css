@@ -181,3 +181,16 @@
   .k-gold-text, .k-marquee { animation: none; }
   .k-shine::after { display: none; }
 }
+
+/* Type scale. Sizes follow both width and height, so a short laptop screen (or Windows
+   display scaling) never gets headlines that fill the whole view. */
+.k-hero-title { font-size: clamp(2.2rem, min(4.6vw, 8.6vh), 5rem); }
+.k-h1 { font-size: clamp(2.3rem, min(4.8vw, 9vh), 5rem); }
+.k-h2-lg { font-size: clamp(2.1rem, min(4vw, 7.6vh), 4rem); }
+.k-h2 { font-size: clamp(1.9rem, min(3.4vw, 6.6vh), 3.4rem); }
+.k-h3 { font-size: clamp(1.9rem, min(3vw, 6vh), 3rem); }
+.k-statement { font-size: clamp(1.5rem, min(2.8vw, 5.4vh), 2.6rem); }
+.k-sub { font-size: clamp(1.3rem, 2.2vw, 1.9rem); }
+.k-marquee-text { font-size: clamp(1.6rem, 3.2vw, 2.8rem); }
+.k-giant { font-size: clamp(4.2rem, 16vw, 14rem); }
+.k-wordmark { font-size: clamp(3rem, 10vw, 10rem); }

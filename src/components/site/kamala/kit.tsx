@@ -152,7 +152,7 @@ export function ProductCard({ product, index = 0 }: {product: Product;index?: nu
         <div className="mt-5 flex items-start justify-between gap-4">
           <div className="min-w-0">
             {collection && <p className="k-eyebrow text-[10px]" style={{ color: tone.bg === '#efc3cf' ? '#97295a' : tone.bg }}>{collection.title}</p>}
-            <h3 className="k-display mt-2 text-[1.15rem] leading-tight sm:text-[1.45rem]">{product.name}</h3>
+            <h3 className="k-display mt-2 text-[1.1rem] leading-tight sm:text-[1.3rem]">{product.name}</h3>
             <p className="mt-1.5 text-sm text-[color-mix(in_srgb,var(--k-ink)_60%,transparent)]">{product.metal}</p>
           </div>
           <span aria-hidden className="mt-1 hidden h-10 w-10 shrink-0 sm:grid place-items-center rounded-full border border-[color-mix(in_srgb,var(--k-ink)_15%,transparent)] transition-all duration-500 group-hover:border-[var(--k-ruby)] group-hover:bg-[var(--k-ruby)] group-hover:text-white">
@@ -168,7 +168,7 @@ export function ProductCard({ product, index = 0 }: {product: Product;index?: nu
 /** The dark title band at the top of every inner page. */
 export function PageHero({ eyebrow, title, intro, tone = TONES[0], image }: {eyebrow: string;title: string;intro?: string;tone?: Tone;image?: string;}) {
   return (
-    <section className="relative overflow-hidden pb-20 pt-40 sm:pb-28 sm:pt-48" style={{ background: tone.bg, color: tone.fg }}>
+    <section className="relative overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-40" style={{ background: tone.bg, color: tone.fg }}>
       {image &&
       <motion.img
         src={sized(image, 1800)}
@@ -184,7 +184,7 @@ export function PageHero({ eyebrow, title, intro, tone = TONES[0], image }: {eye
       <Lotus className="pointer-events-none absolute -right-16 top-10 w-[26rem] opacity-[0.12] sm:right-10" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Eyebrow className="opacity-80">{eyebrow}</Eyebrow>
-        <RiseText as="h1" text={title} className="k-display mt-6 max-w-4xl text-[clamp(3rem,9vw,7.5rem)]" />
+        <RiseText as="h1" text={title} className="k-display mt-6 max-w-4xl k-h1" />
         {intro && <Reveal delay={0.3}><p className="mt-7 max-w-xl text-base leading-relaxed opacity-75">{intro}</p></Reveal>}
       </div>
     </section>);
