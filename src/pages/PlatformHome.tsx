@@ -282,7 +282,7 @@ function HeroScene() {
 /* ============================================================ templates */
 
 function TemplateShowcase() {
-  const list = TEMPLATES.filter((t) => t.id !== 'original');
+  const list = TEMPLATES.filter((t) => t.id !== 'original' && t.id !== 'kamala');
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduce = useReducedMotion();

@@ -1,0 +1,183 @@
+/* Kamala — a multi-page house for one jeweller. Everything here is scoped to .kamala. */
+
+.kamala {
+  --k-ivory: var(--k-cream, #fbf5ec);
+  --k-silk: #f3e4d4;
+  --k-ink: #24101a;
+  --k-ruby: #97295a;
+  --k-wine: #4a0d24;
+  --k-gold: #c9a35b;
+  --k-gold-hi: #f1d595;
+  --k-emerald: #0e4b43;
+  --k-emerald-deep: #072e29;
+  --k-lotus: #efc3cf;
+  --k-blush: #f8e4e9;
+  --k-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --k-ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+  background: var(--k-ivory);
+  color: var(--k-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.kamala ::selection {
+  background: var(--k-ruby);
+  color: var(--k-ivory);
+}
+
+.k-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+.k-italic {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.k-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* Gold that catches the light: used for headline accents and the wordmark. */
+.k-gold-text {
+  background: linear-gradient(100deg, #9c7533 0%, #e9c983 22%, #fff1c9 32%, #c9a35b 46%, #8a6427 62%, #e9c983 82%, #b8904a 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: k-sheen 7s linear infinite;
+}
+@keyframes k-sheen {
+  to { background-position: -220% 0; }
+}
+
+/* Buttons */
+.k-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  border-radius: 999px;
+  padding: 1rem 1.7rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  isolation: isolate;
+  transition: color 0.5s var(--k-ease), border-color 0.5s var(--k-ease), transform 0.3s var(--k-ease);
+}
+.k-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.55s var(--k-ease);
+}
+.k-btn:hover::before { transform: translateY(0); }
+.k-btn:active { transform: scale(0.97); }
+.k-btn-gold { background: linear-gradient(135deg, #e7c27d, #c9a35b 55%, #a8813f); color: var(--k-wine); }
+.k-btn-gold::before { background: var(--k-ivory); }
+.k-btn-ruby { background: var(--k-ruby); color: var(--k-ivory); }
+.k-btn-ruby::before { background: var(--k-wine); }
+.k-btn-line { border: 1px solid currentColor; }
+.k-btn-line::before { background: currentColor; }
+.k-btn-line:hover { color: var(--k-wine); }
+.k-btn-line.on-light:hover { color: var(--k-ivory); }
+
+/* Underline that draws in from the left */
+.k-link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.45s var(--k-ease);
+}
+.k-link:hover, .k-link[aria-current='page'] { background-size: 100% 1px; }
+
+/* Infinite marquee */
+.k-marquee { display: flex; width: max-content; animation: k-marquee var(--k-marquee-speed, 38s) linear infinite; }
+.k-marquee-host:hover .k-marquee { animation-play-state: paused; }
+@keyframes k-marquee { to { transform: translateX(-50%); } }
+
+/* Light sweep across a product photo on hover */
+.k-shine { position: relative; overflow: hidden; }
+.k-shine::after {
+  content: '';
+  position: absolute;
+  inset: -20% auto -20% -60%;
+  width: 45%;
+  transform: skewX(-18deg) translateX(0);
+  background: linear-gradient(90deg, transparent, rgb(255 244 214 / 0.55), transparent);
+  pointer-events: none;
+  opacity: 0;
+}
+.k-shine:hover::after { animation: k-sweep 0.9s var(--k-ease) forwards; }
+@keyframes k-sweep {
+  0% { opacity: 1; transform: skewX(-18deg) translateX(0); }
+  100% { opacity: 0; transform: skewX(-18deg) translateX(420%); }
+}
+
+/* The arch: the template's shape language */
+.k-arch { border-radius: 999px 999px 0 0; }
+.k-arch-sm { border-radius: 200px 200px 0 0; }
+
+/* Film grain over everything, very faint */
+.k-grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Custom cursor (pointer devices only) */
+.k-cursor-dot, .k-cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 80;
+  pointer-events: none;
+  border-radius: 999px;
+}
+.k-cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--k-gold); }
+.k-cursor-ring {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid rgb(201 163 91 / 0.7);
+  color: var(--k-wine);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: width 0.4s var(--k-ease), height 0.4s var(--k-ease), margin 0.4s var(--k-ease), background-color 0.4s var(--k-ease), border-color 0.4s;
+}
+.k-cursor-ring.is-view { width: 86px; height: 86px; margin: -43px 0 0 -43px; background: rgb(241 213 149 / 0.92); border-color: transparent; }
+.k-cursor-ring.is-link { width: 54px; height: 54px; margin: -27px 0 0 -27px; border-color: var(--k-ruby); }
+@media (hover: none), (pointer: coarse) {
+  .k-cursor-dot, .k-cursor-ring { display: none; }
+}
+
+.kamala :focus-visible {
+  outline: 2px solid var(--k-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.k-no-scrollbar { scrollbar-width: none; }
+.k-no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .k-gold-text, .k-marquee { animation: none; }
+  .k-shine::after { display: none; }
+}

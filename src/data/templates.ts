@@ -204,6 +204,14 @@ ORIGINAL,
   mode: 'light', header: 'left', shape: 'sharp', motion: 'zoom', hover: 'mono', scroll: 'scale',
   palette: 'slate-silver', font: 'bellefair',
   layout: { hero: 'stack', categories: 'accordion', featured: 'carousel', promo: 'split', trust: 'marquee', testimonials: 'carousel', editorial: 'arch', gallery: 'grid', journal: 'list', faq: 'accordion', newsletter: 'banner' }
+},
+{
+  id: 'kamala',
+  name: 'Kamala',
+  description: 'A full multi-page house: lotus intro, jewel-to-bride scroll story, a colour for every collection.',
+  mode: 'light', header: 'center', shape: 'arch', motion: 'curtain', hover: 'glow', scroll: 'parallax',
+  palette: 'laxmi-lotus', font: 'kamala',
+  layout: { hero: 'story-orbit', categories: 'arch', featured: 'framed', promo: 'parallax', trust: 'diamond', testimonials: 'carousel', editorial: 'arch', gallery: 'mosaic', journal: 'feature', faq: 'sticky', newsletter: 'glass' }
 }];
 
 

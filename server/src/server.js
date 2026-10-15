@@ -843,7 +843,7 @@ app.get('/api/domain-check', trackLimiter, async (req, res, next) => {
 
 const superOnly = [requireAuth, requireRole('superadmin')];
 // Mirrors src/data/templates.ts (minus 'original'); used to hand out a free template.
-const TEMPLATE_IDS = ['classic', 'royal', 'modern', 'blush', 'temple', 'midnight', 'polki', 'pearl', 'emerald', 'velvet', 'sunlit', 'heirloom', 'aurora', 'celeste', 'rani', 'solitaire'];
+const TEMPLATE_IDS = ['classic', 'royal', 'modern', 'blush', 'temple', 'midnight', 'polki', 'pearl', 'emerald', 'velvet', 'sunlit', 'heirloom', 'aurora', 'celeste', 'rani', 'solitaire', 'kamala'];
 const TEMPLATE_PATH = path.join(__dirname, '..', 'prisma', 'defaultContent.json');
 const SLUG = /^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$/;
 const DOMAIN = /^(?=.{4,190}$)([a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;

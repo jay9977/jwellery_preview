@@ -420,13 +420,23 @@ export function SectionEditor({ id, onDeleted }: {id: SectionId;onDeleted?: () =
             compareAt: '',
             badge: '',
             image: '',
-            specs: 'Purity: 22K BIS Hallmarked\nGross weight: \nAvailable sizes: '
+            specs: 'Purity: 22K BIS Hallmarked\nGross weight: \nAvailable sizes: ',
+            category: ''
           })}
           emptyText="No products. Add one to fill the grid."
           renderItem={(item, update) =>
           <>
                 <TextField label="Name" value={item.name} onChange={(v) => update({ name: v })} />
                 <TextField label="Metal / details" value={item.metal} onChange={(v) => update({ metal: v })} />
+                <SelectField
+              label="Collection"
+              value={item.category ?? ''}
+              onChange={(v) => update({ category: v })}
+              options={[
+              { value: '', label: 'None' },
+              ...content.sections.categories.items.map((c) => ({ value: c.id, label: c.title }))]
+              } />
+
                 <TextField
               label="Badge"
               value={item.badge}
