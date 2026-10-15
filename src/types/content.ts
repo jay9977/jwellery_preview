@@ -77,7 +77,7 @@ export interface FontPair {
 export type TemplateId =
 'original' | 'classic' | 'royal' | 'modern' | 'blush' | 'temple' | 'midnight' |
 'polki' | 'pearl' | 'emerald' | 'velvet' | 'sunlit' | 'heirloom' |
-'aurora' | 'celeste' | 'rani' | 'solitaire';
+'aurora' | 'celeste' | 'rani' | 'solitaire' | 'kamala';
 
 export interface Theme {
   paletteId: string;
@@ -172,6 +172,8 @@ export interface Product {
    * (e.g. `Purity: 22K BIS Hallmarked`). Empty hides the table.
    */
   specs: string;
+  /** The collection (category item id) this piece belongs to. Multi-page templates group by it. */
+  category?: string;
 }
 
 export interface FeaturedSection {

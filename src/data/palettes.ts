@@ -41,6 +41,19 @@ export const PALETTES: Palette[] = [
   }
 },
 {
+  id: 'laxmi-lotus',
+  name: 'Laxmi Lotus',
+  description: 'Ivory silk, ruby, wine and antique gold, with emerald and lotus pink',
+  colors: {
+    cream: '#fbf5ec',
+    sand: '#f3e4d4',
+    ink: '#24101a',
+    accent: '#97295a',
+    accentDeep: '#4a0d24',
+    gold: '#c9a35b'
+  }
+},
+{
   id: 'midnight-champagne',
   name: 'Midnight & Champagne',
   description: 'Dark, modern, high jewellery',
@@ -589,6 +602,12 @@ export const CUSTOM_PALETTE_PREFIX = 'custom-';
 export const isCustomPaletteId = (id: string) => id.startsWith(CUSTOM_PALETTE_PREFIX);
 
 export const FONT_PAIRS: FontPair[] = [
+{
+  id: 'kamala',
+  name: 'Kamala',
+  display: '"Bodoni Moda", Didot, "Times New Roman", serif',
+  body: 'Manrope, ui-sans-serif, system-ui, sans-serif'
+},
 {
   id: 'atelier',
   name: 'Classic Atelier',

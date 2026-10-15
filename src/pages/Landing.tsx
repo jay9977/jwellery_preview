@@ -164,6 +164,8 @@ function CursorGlow() {
 }
 
 const PlatformHome = lazy(() => import('./PlatformHome').then((m) => ({ default: m.PlatformHome })));
+/** Kamala is a whole multi-page house of its own, loaded only for the client who has it. */
+const KamalaSite = lazy(() => import('../components/site/kamala/KamalaSite'));
 
 export function Landing() {
   const { content, loaded, suspended, noSite } = useContent();
@@ -193,6 +195,13 @@ export function Landing() {
   if (suspended) return <SiteUnavailable />;
   // Blank page until the site content arrives — never the template under a client domain.
   if (!loaded) return <div className="min-h-screen w-full bg-white" />;
+  if (tpl.id === 'kamala') {
+    return (
+      <Suspense fallback={<div className="min-h-screen w-full bg-[#4a0d24]" />}>
+        <KamalaSite />
+      </Suspense>);
+
+  }
 
   /** Each section is isolated, so one malformed field cannot blank the page. */
   function renderSection(id: SectionId) {
