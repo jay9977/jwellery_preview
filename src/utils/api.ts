@@ -382,6 +382,7 @@ export interface Tenant {
   email: string;
   notes: string;
   adminEmail: string;
+  locked: boolean;
   createdAt: string;
 }
 

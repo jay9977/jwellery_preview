@@ -27,6 +27,8 @@ model Tenant {
   phone     String   @default("") @db.VarChar(40)
   email     String   @default("") @db.VarChar(254)
   notes     String   @default("") @db.VarChar(2000)
+  /// A locked website cannot be changed (editor saves, new photos, rewrites) until it is unlocked.
+  locked    Boolean  @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

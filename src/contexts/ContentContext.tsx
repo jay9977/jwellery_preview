@@ -377,10 +377,13 @@ export function ContentProvider({ children }: {children: React.ReactNode;}) {
     [mutate]
   );
 
+  // "Reset" discards unsaved edits by reloading the saved site. It never swaps in the
+  // template: that autosaved straight over the client's real website.
   const resetAll = useCallback(() => {
     setIsDirty(false);
-    setContent(defaultContent);
-  }, []);
+    if (isConnected(backend)) void pull();
+    else setContent(loadLocalContent() ?? defaultContent);
+  }, [backend, pull]);
 
   const value = useMemo<ContentContextValue>(
     () => ({

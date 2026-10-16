@@ -377,6 +377,7 @@ app.put('/api/content', writeLimiter, requireAuth, requireRole('admin', 'superad
     // A save without a version comes from an editor opened before versions existed; it is
     // just as stale, so it is refused the same way.
     const base = req.body?.baseVersion;
+    if (req.tenant.locked) return res.status(423).json({ error: LOCKED });
     if (!force) {
       const latest = await latestVersion(prisma, req.tenant.id);
       if (latest !== undefined && latest !== base) {
@@ -860,6 +861,8 @@ async function withOwner(tenants) {
 }
 
 /** Validated tenant fields from a create/update body. Only fields present are returned. */
+const LOCKED = 'This website is locked, so nothing can change it. Unlock it in the super admin panel first.';
+
 function tenantFields(body) {
   const str = (v, max) => String(v ?? '').trim().slice(0, max);
   const data = {};
@@ -885,6 +888,7 @@ function tenantFields(body) {
     if (Number.isNaN(date.getTime())) throw Object.assign(new Error('Invalid expiry date.'), { status: 400 });
     data.expiresAt = date;
   }
+  if (body.locked !== undefined) data.locked = body.locked === true;
   for (const [key, max] of [['ownerName', 120], ['phone', 40], ['email', 254], ['notes', 2000]]) {
     if (body[key] !== undefined) data[key] = str(body[key], max);
   }
@@ -1006,6 +1010,7 @@ app.post('/api/super/tenants/:id/photos', writeLimiter, ...superOnly, async (req
     const id = Number(req.params.id);
     const tenant = Number.isInteger(id) ? await prisma.tenant.findUnique({ where: { id } }) : null;
     if (!tenant) return res.status(404).json({ error: 'Client not found.' });
+    if (tenant.locked) return res.status(423).json({ error: LOCKED });
     if (!process.env.UNSPLASH_ACCESS_KEY) {
       return res.status(400).json({ error: 'Set UNSPLASH_ACCESS_KEY in server/.env to fetch new photos (free at unsplash.com/developers).' });
     }
@@ -1026,6 +1031,7 @@ app.post('/api/super/tenants/:id/rewrite', writeLimiter, ...superOnly, async (re
     const id = Number(req.params.id);
     const tenant = Number.isInteger(id) ? await prisma.tenant.findUnique({ where: { id } }) : null;
     if (!tenant) return res.status(404).json({ error: 'Client not found.' });
+    if (tenant.locked) return res.status(423).json({ error: LOCKED });
     const current = await assembleContent(prisma, id);
     if (!current) return res.status(404).json({ error: 'This client has no website content yet.' });
     const template = JSON.parse(fs.readFileSync(TEMPLATE_PATH, 'utf8'));
