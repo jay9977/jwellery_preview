@@ -402,7 +402,8 @@ export function Footer() {
         </div>
       </div>
       <div className="relative mt-20 select-none px-3 text-center" aria-hidden>
-        <p className="k-display k-gold-text whitespace-nowrap k-wordmark leading-[0.85]">{brand.name.replace(/jewellers?$/i, '').trim() || brand.name}</p>
+        <p className="k-display k-gold-text whitespace-nowrap k-wordmark leading-[0.85]">{/* "Shri Laxmi Jewellers & Son" → "Shri Laxmi": the wordmark keeps to the name itself */}
+          {brand.name.replace(/\s*jewellers?\b.*$/i, '').trim() || brand.name}</p>
       </div>
       <div className="mx-auto flex max-w-7xl flex-col gap-2 border-t border-[color-mix(in_srgb,var(--k-ink)_10%,transparent)] px-5 py-6 text-xs text-[color-mix(in_srgb,var(--k-ink)_50%,transparent)] sm:flex-row sm:justify-between sm:px-8">
         <p>{footer.copyright}</p>
