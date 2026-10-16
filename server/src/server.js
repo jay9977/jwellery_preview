@@ -10,7 +10,7 @@ import rateLimit from 'express-rate-limit';
 import multer from 'multer';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { PrismaClient } from '@prisma/client';
+import { Prisma, PrismaClient } from '@prisma/client';
 import dns from 'node:dns/promises';
 import { assembleContent, latestVersion, saveContent } from './lib/content.js';
 import { buildSiteContent, rewriteSiteCopy } from './lib/generate.js';
@@ -252,8 +252,32 @@ async function storedTemplate(tenantId) {
 const tenantAuth = [requireAuth, withTenant];
 
 /* ---------- routes ---------- */
-app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, service: 'giriraj-server', time: new Date().toISOString() });
+/**
+ * Reads one row of every table with every column the code expects. A schema the database
+ * does not match (a column that was never added) fails here instead of on a client's site.
+ * Returns the problem, or '' when the database matches.
+ */
+async function schemaProblem() {
+  for (const { name } of Prisma.dmmf.datamodel.models) {
+    const model = name[0].toLowerCase() + name.slice(1);
+    try {
+      await prisma[model].findFirst();
+    } catch (err) {
+      return `${name}: ${String(err?.message ?? err).split('\n').filter(Boolean).pop()}`;
+    }
+  }
+  return '';
+}
+
+// The deploy checks this after a restart and rolls the code back when it is not ok,
+// so it must fail whenever the sites would.
+app.get('/api/health', async (_req, res) => {
+  const problem = await schemaProblem();
+  if (problem) {
+    console.error(`✘ health: database does not match the code — ${problem}`);
+    return res.status(503).json({ ok: false, service: 'giriraj-server', error: 'Database does not match the code.' });
+  }
+  res.json({ ok: true, service: 'giriraj-server', db: true, time: new Date().toISOString() });
 });
 
 /** Admin login -> JWT */
@@ -1177,6 +1201,14 @@ app.use((err, req, res, _next) => {
 
 /* ---------- start ---------- */
 const port = Number(process.env.PORT ?? 4000);
+// Refuse to start on a database the code does not match: a failed start makes the deploy
+// roll back, where a running server would quietly break every client's website.
+const startupProblem = await schemaProblem();
+if (startupProblem) {
+  console.error(`✘ Not starting: the database does not match the code — ${startupProblem}`);
+  console.error('  Run "npx prisma db push" (server folder), then start again.');
+  process.exit(1);
+}
 const server = app.listen(port, () => {
   console.log(`✔ giriraj server running at http://localhost:${port}`);
   console.log(`  API base URL for the admin panel: http://localhost:${port}/api`);

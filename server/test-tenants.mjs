@@ -24,6 +24,11 @@ async function call(method, path, { token, site, body } = {}) {
   return { status: res.status, json: text ? JSON.parse(text) : null };
 }
 
+// The deploy rolls back on a failed health check, so it must read the database, not just answer.
+const health = await call('GET', '/health');
+assert.equal(health.status, 200, JSON.stringify(health.json));
+assert.equal(health.json.db, true, 'health must confirm the database matches the code');
+
 const login = await call('POST', '/auth/login', {
   body: { email: process.env.SUPERADMIN_EMAIL, password: process.env.SUPERADMIN_PASSWORD }
 });
