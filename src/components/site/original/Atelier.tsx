@@ -192,7 +192,7 @@ export function JewelCard({ product, index, href, onOpen, light }: {product: Pro
         <img src={product.image} alt={product.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06]" />
         <span aria-hidden className="pointer-events-none absolute inset-3 border opacity-0 transition-opacity duration-700 group-hover:opacity-100" style={{ borderColor: `${GOLD}99` }} />
         {product.badge &&
-        <span className="meta absolute left-4 top-4 border px-2.5 py-1 text-[9px]" style={{ borderColor: `${GOLD}aa`, color: GOLD }}>
+        <span className="meta absolute left-4 top-4 z-20 border px-2.5 py-1 text-[9px] backdrop-blur-sm" style={{ borderColor: `${GOLD}aa`, color: GOLD, background: `${PLUM}cc` }}>
             {product.badge}
           </span>
         }
