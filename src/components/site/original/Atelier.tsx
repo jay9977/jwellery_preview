@@ -6,6 +6,7 @@ import { trackLead } from '../../../utils/leads';
 import { useContent } from '../../../hooks/useContent';
 import { hasCollections } from './Pages';
 import { GoldDust } from './Wow';
+import { Twinkles } from './Motion';
 
 /*
  * The premium layer of the original design (Giriraj): same logo, palette and type,
@@ -189,6 +190,7 @@ export function JewelCard({ product, index, href, onOpen, light }: {product: Pro
         className="relative aspect-[4/5] overflow-hidden shadow-[0_30px_60px_-35px_rgb(28_10_36/0.65)] transition-[transform,box-shadow] duration-500 ease-out [transform-style:preserve-3d] group-hover:shadow-[0_40px_80px_-30px_rgb(28_10_36/0.8)]"
         style={{ background: PLUM }}>
         <span aria-hidden className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: 'radial-gradient(circle at var(--sx, 50%) 30%, rgb(255 236 180 / 0.28), transparent 45%)' }} />
+        <Twinkles />
         <img src={product.image} alt={product.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06]" />
         <span aria-hidden className="pointer-events-none absolute inset-3 border opacity-0 transition-opacity duration-700 group-hover:opacity-100" style={{ borderColor: `${GOLD}99` }} />
         {product.badge &&
