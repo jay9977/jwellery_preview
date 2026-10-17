@@ -32,6 +32,15 @@ function DetailRow({
 }
 
 export function Contact({ data }: {data: ContactSection;}) {
+  // The original design (Giriraj) sets the form on a raised ivory card with underlined fields.
+  const templateId = useContent().content.theme.templateId;
+  const atelier = !templateId || templateId === 'original';
+  const field = atelier ?
+  'mt-2 h-11 w-full border-0 border-b border-ink/20 bg-transparent px-0 text-sm text-ink outline-none placeholder:text-ink/35 focus:border-emerald' :
+  'mt-2 h-11 w-full border border-ink/15 bg-cream px-3 text-sm text-ink outline-none placeholder:text-ink/35 focus:border-emerald';
+  const area = atelier ?
+  'mt-2 w-full resize-y border-0 border-b border-ink/20 bg-transparent px-0 py-2.5 text-sm leading-relaxed text-ink outline-none placeholder:text-ink/35 focus:border-emerald' :
+  'mt-2 w-full resize-y border border-ink/15 bg-cream px-3 py-2.5 text-sm leading-relaxed text-ink outline-none placeholder:text-ink/35 focus:border-emerald';
   const { content, sendEnquiry } = useContent();
   const social = usableSocialLinks(content.footer.social);
 
@@ -222,7 +231,7 @@ export function Contact({ data }: {data: ContactSection;}) {
           }
 
           {data.showForm &&
-          <div className="border border-ink/10 bg-sand/50 p-6 sm:p-8">
+          <div className={atelier ? 'border-t-2 bg-white p-7 shadow-[0_40px_90px_-45px_rgb(28_10_36/0.45)] sm:p-10' : 'border border-ink/10 bg-sand/50 p-6 sm:p-8'} style={atelier ? { borderColor: '#d8b46a' } : undefined}>
               {status === 'done' ?
             <div className="flex h-full flex-col items-center justify-center py-8 text-center">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald text-cream">
@@ -269,7 +278,7 @@ export function Contact({ data }: {data: ContactSection;}) {
                       onChange={(e) => update('name', e.target.value)}
                       autoComplete="name"
                       required
-                      className="mt-2 h-11 w-full border border-ink/15 bg-cream px-3 text-sm text-ink outline-none placeholder:text-ink/35 focus:border-emerald" />
+                      className={field} />
 
                       </label>
                       <label className="block">
@@ -280,7 +289,7 @@ export function Contact({ data }: {data: ContactSection;}) {
                       onChange={(e) => update('email', e.target.value)}
                       autoComplete="email"
                       required
-                      className="mt-2 h-11 w-full border border-ink/15 bg-cream px-3 text-sm text-ink outline-none placeholder:text-ink/35 focus:border-emerald" />
+                      className={field} />
 
                       </label>
                       <label className="block">
@@ -290,7 +299,7 @@ export function Contact({ data }: {data: ContactSection;}) {
                       value={form.phone}
                       onChange={(e) => update('phone', e.target.value)}
                       autoComplete="tel"
-                      className="mt-2 h-11 w-full border border-ink/15 bg-cream px-3 text-sm text-ink outline-none placeholder:text-ink/35 focus:border-emerald" />
+                      className={field} />
 
                       </label>
                       <label className="block">
@@ -300,7 +309,7 @@ export function Contact({ data }: {data: ContactSection;}) {
                       value={form.subject}
                       onChange={(e) => update('subject', e.target.value)}
                       placeholder="Custom design, order status…"
-                      className="mt-2 h-11 w-full border border-ink/15 bg-cream px-3 text-sm text-ink outline-none placeholder:text-ink/35 focus:border-emerald" />
+                      className={field} />
 
                       </label>
                     </div>
@@ -312,7 +321,7 @@ export function Contact({ data }: {data: ContactSection;}) {
                     onChange={(e) => update('message', e.target.value)}
                     rows={5}
                     required
-                    className="mt-2 w-full resize-y border border-ink/15 bg-cream px-3 py-2.5 text-sm leading-relaxed text-ink outline-none placeholder:text-ink/35 focus:border-emerald" />
+                    className={area} />
 
                     </label>
 

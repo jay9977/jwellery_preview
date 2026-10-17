@@ -6,9 +6,12 @@ import { SectionHeading } from './SectionHeading';
 import { QuickView } from './QuickView';
 import { onQuickView, startEnquiry } from '../../utils/events';
 import { trackLead } from '../../utils/leads';
+import { hasCollections } from './original/Pages';
 
 export function Featured({ data }: {data: FeaturedSection;}) {
   const [quickView, setQuickView] = useState<Product | null>(null);
+  const pages = hasCollections(data.items);
+  const shown = pages ? [...data.items.filter((p) => p.badge), ...data.items.filter((p) => !p.badge)].slice(0, 8) : data.items;
 
   // Header search can ask for a piece by id — open its quick view here, where the
   // product data already lives.
@@ -32,7 +35,7 @@ export function Featured({ data }: {data: FeaturedSection;}) {
           </p> :
 
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-6">
-            {data.items.map((product, i) =>
+            {shown.map((product, i) =>
           <motion.article
             key={product.id}
             initial={{ opacity: 0, y: 20 }}
@@ -91,6 +94,11 @@ export function Featured({ data }: {data: FeaturedSection;}) {
 
       </div>
 
+      {pages && data.items.length > shown.length &&
+      <div className="shell mt-12 flex justify-center">
+          <a href="/collections" className="btn btn-outline">View all {data.items.length} pieces</a>
+        </div>
+      }
       <QuickView product={quickView} trustBadges={data.trustBadges} onClose={() => setQuickView(null)} />
     </section>);
 

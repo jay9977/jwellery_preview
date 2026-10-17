@@ -12,18 +12,18 @@ import type { TemplateId } from '../types/content';
 export type HeroLayout =
 'card' | 'center' | 'split' | 'collage' | 'story-orbit' | 'story-fan' | 'story-rail' |
 'marquee' | 'spotlight' | 'bento' | 'zoom' | 'columns' | 'coverflow' |
-'textmask' | 'horizontal' | 'curtain' | 'stack' | 'vitrine';
+'textmask' | 'horizontal' | 'curtain' | 'stack' | 'vitrine' | 'atelier';
 export type HeaderStyle = 'original' | 'center' | 'left' | 'minimal' | 'pill';
-export type CategoriesLayout = 'grid' | 'arch' | 'circle' | 'scroll' | 'accordion' | 'list';
-export type FeaturedLayout = 'cards' | 'framed' | 'minimal' | 'spotlight' | 'carousel';
-export type PromoLayout = 'split' | 'parallax' | 'band' | 'textmask';
-export type TrustLayout = 'row' | 'diamond' | 'cards' | 'marquee';
-export type TestimonialsLayout = 'grid' | 'carousel' | 'marquee' | 'stack';
+export type CategoriesLayout = 'grid' | 'arch' | 'circle' | 'scroll' | 'accordion' | 'list' | 'arches';
+export type FeaturedLayout = 'cards' | 'framed' | 'minimal' | 'spotlight' | 'carousel' | 'jewelbox';
+export type PromoLayout = 'split' | 'parallax' | 'band' | 'textmask' | 'atelier';
+export type TrustLayout = 'row' | 'diamond' | 'cards' | 'marquee' | 'atelier';
+export type TestimonialsLayout = 'grid' | 'carousel' | 'marquee' | 'stack' | 'atelier';
 export type EditorialLayout = 'side' | 'arch' | 'overlap' | 'sticky';
 export type GalleryLayout = 'grid' | 'mosaic' | 'strip' | 'masonry';
 export type JournalLayout = 'grid' | 'list' | 'feature';
-export type FaqLayout = 'accordion' | 'cards' | 'sticky';
-export type NewsletterLayout = 'centered' | 'banner' | 'glass';
+export type FaqLayout = 'accordion' | 'cards' | 'sticky' | 'atelier';
+export type NewsletterLayout = 'centered' | 'banner' | 'glass' | 'atelier';
 
 /** How sections enter as they scroll into view. */
 export type Motion = 'fade' | 'curtain' | 'zoom' | 'slide' | 'blur';
@@ -72,7 +72,7 @@ export const ORIGINAL: TemplateDef = {
   description: 'The first design, kept exactly as it was built.',
   mode: 'light', header: 'original', shape: 'sharp', motion: 'fade', hover: 'zoom', scroll: 'none',
   palette: 'emerald-ivory', font: 'atelier',
-  layout: { hero: 'card', categories: 'grid', featured: 'cards', promo: 'split', trust: 'row', testimonials: 'grid', editorial: 'side', gallery: 'grid', journal: 'grid', faq: 'accordion', newsletter: 'centered' }
+  layout: { hero: 'atelier', categories: 'arches', featured: 'jewelbox', promo: 'atelier', trust: 'atelier', testimonials: 'atelier', editorial: 'side', gallery: 'grid', journal: 'grid', faq: 'atelier', newsletter: 'atelier' }
 };
 
 export const TEMPLATES: TemplateDef[] = [

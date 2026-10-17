@@ -85,7 +85,7 @@ export function Header() {
 
           {/* The centre of the bar is the logo when one is set, and the store name in the
               page's own typeface when it is not — never both. */}
-          <a href="#top" className="flex flex-1 flex-col items-center gap-1 lg:flex-none lg:px-3">
+          <a href={window.location.pathname === '/' ? '#top' : '/'} className="flex flex-1 flex-col items-center gap-1 lg:flex-none lg:px-3">
             {brand.headerLogo ?
             <img
               src={brand.headerLogo}

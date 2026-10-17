@@ -1,5 +1,12 @@
 import React, { Suspense, lazy, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useContent } from '../hooks/useContent';
+import { OriginalPages, hasCollections } from '../components/site/original/Pages';
+import { ArchCollections, AtelierHero, JewelBox } from '../components/site/original/Atelier';
+import { AtelierFaq, AtelierNewsletter } from '../components/site/original/Lower';
+import { AtelierPromo, AtelierTestimonials, AtelierTrust } from '../components/site/original/Middle';
+import { JewelShowcase, LogoIntro } from '../components/site/original/Wow';
+import { DiamondCursor, GirirajMotion, GoldThread, Ornament } from '../components/site/original/Motion';
 import { trackLead } from '../utils/leads';
 import { Header } from '../components/site/Header';
 import { Footer } from '../components/site/Footer';
@@ -122,7 +129,8 @@ const LAYOUTS: {[K in LayoutSection]: Record<Layouts[K], React.ComponentType<{da
     horizontal: HorizontalHero,
     curtain: CurtainHero,
     stack: StackHero,
-    vitrine: VitrineHero
+    vitrine: VitrineHero,
+    atelier: AtelierHero
   },
   categories: {
     grid: Categories,
@@ -130,17 +138,18 @@ const LAYOUTS: {[K in LayoutSection]: Record<Layouts[K], React.ComponentType<{da
     circle: CircleCategories,
     scroll: ScrollCategories,
     accordion: AccordionCategories,
-    list: ListCategories
+    list: ListCategories,
+    arches: ArchCollections
   },
-  featured: { cards: Featured, framed: RoyalFeatured, minimal: MinimalFeatured, spotlight: SpotlightFeatured, carousel: CarouselFeatured },
-  promo: { split: Promo, parallax: RoyalPromo, band: BandPromo, textmask: TextMaskPromo },
-  trust: { row: Trust, diamond: RoyalTrust, cards: CardsTrust, marquee: MarqueeTrust },
-  testimonials: { grid: Testimonials, carousel: RoyalTestimonials, marquee: MarqueeTestimonials, stack: StackTestimonials },
+  featured: { cards: Featured, framed: RoyalFeatured, minimal: MinimalFeatured, spotlight: SpotlightFeatured, carousel: CarouselFeatured, jewelbox: JewelBox },
+  promo: { split: Promo, parallax: RoyalPromo, band: BandPromo, textmask: TextMaskPromo, atelier: AtelierPromo },
+  trust: { row: Trust, diamond: RoyalTrust, cards: CardsTrust, marquee: MarqueeTrust, atelier: AtelierTrust },
+  testimonials: { grid: Testimonials, carousel: RoyalTestimonials, marquee: MarqueeTestimonials, stack: StackTestimonials, atelier: AtelierTestimonials },
   editorial: { side: Editorial, arch: RoyalEditorial, overlap: OverlapEditorial, sticky: StickyEditorial },
   gallery: { grid: Gallery, mosaic: RoyalGallery, strip: StripGallery, masonry: MasonryGallery },
   journal: { grid: Journal, list: ListJournal, feature: FeatureJournal },
-  faq: { accordion: Faq, cards: CardsFaq, sticky: StickyFaq },
-  newsletter: { centered: Newsletter, banner: BannerNewsletter, glass: GlassNewsletter }
+  faq: { accordion: Faq, cards: CardsFaq, sticky: StickyFaq, atelier: AtelierFaq },
+  newsletter: { centered: Newsletter, banner: BannerNewsletter, glass: GlassNewsletter, atelier: AtelierNewsletter }
 };
 
 function ScrollProgress() {
@@ -185,6 +194,13 @@ export function Landing() {
     trackLead('arrived');
   }, [loaded, noSite]);
 
+  // The original design gets its own pages once its pieces are filed under collections.
+  const { pathname } = useLocation();
+  const innerPage = tpl.id === 'original' && pathname !== '/' && hasCollections(sections.featured?.items ?? []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   if (noSite) {
     return (
       <Suspense fallback={<div className="min-h-screen w-full bg-[#16120e]" />}>
@@ -207,9 +223,12 @@ export function Landing() {
   function renderSection(id: SectionId) {
     const element = renderSectionBody(id);
     if (!element) return null;
+    // the original design's moments between sections
+    const after = tpl.id !== 'original' ? null : id === 'featured' ? <JewelShowcase /> : ['categories', 'editorial', 'journal', 'faq'].includes(id) ? <Ornament /> : null;
     return (
       <ErrorBoundary key={id} label={sectionLabel(id, sections[id])}>
         {element}
+        {after}
       </ErrorBoundary>);
 
   }
@@ -240,6 +259,7 @@ export function Landing() {
     <TemplateContext.Provider value={{ motion: tpl.motion, shape: tpl.shape, premium }}>
       <div
         id="top"
+        data-giriraj={tpl.id === 'original' ? '' : undefined}
         {...premium ?
         {
           'data-template': tpl.id,
@@ -257,11 +277,16 @@ export function Landing() {
         {premium && tpl.cursorGlow && <CursorGlow />}
         {premium && <div aria-hidden className="tpl-grain" />}
         <SeoHead seo={content.seo} siteName={content.brand.name} />
+        {tpl.id === 'original' && <><LogoIntro /><DiamondCursor /><GoldThread /><GirirajMotion /></>}
         <ErrorBoundary label="Header" fallback={null}>
           {tpl.header === 'original' ? <Header /> : <GlassHeader variant={tpl.header} />}
         </ErrorBoundary>
         <main>
-          {visibleCount === 0 ?
+          {innerPage ?
+          <ErrorBoundary label="Page">
+              <OriginalPages />
+            </ErrorBoundary> :
+          visibleCount === 0 ?
           <div className="shell max-w-xl py-32 text-center">
               <h1 className="display display-2 text-ink">Every section is hidden</h1>
               <p className="body-sm mt-4 text-ink/55">
@@ -278,7 +303,7 @@ export function Landing() {
               <Footer wordmark />
             </div> :
 
-          <Footer wordmark={premium} />
+          <Footer wordmark={premium || tpl.id === 'original'} />
           }
         </ErrorBoundary>
         {/* Overlays are non-essential chrome — if they break, the page still reads. */}
