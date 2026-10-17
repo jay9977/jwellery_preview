@@ -88,8 +88,7 @@ function HeroStory() {
               initial={{ scale: 1.3, filter: 'blur(12px)' }}
               animate={{ scale: 1, filter: 'blur(0px)' }}
               transition={{ duration: 2.2, delay: 0.2, ease: EASE }}
-              // the arch is taller and thinner on phones: show the whole piece rather than crop its sides
-              className="h-full w-full bg-[#060606] object-contain md:object-cover" />
+              className="h-full w-full object-cover" />
             </motion.div>
           }
           <motion.div style={{ opacity: shade }} className="absolute inset-0 bg-gradient-to-t from-[#1a0510]/85 via-[#1a0510]/20 to-transparent" />
