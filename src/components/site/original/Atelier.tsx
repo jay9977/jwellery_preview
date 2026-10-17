@@ -5,6 +5,7 @@ import type { CategoriesSection, FeaturedSection, HeroSection, Product } from '.
 import { trackLead } from '../../../utils/leads';
 import { useContent } from '../../../hooks/useContent';
 import { hasCollections } from './Pages';
+import { GoldDust } from './Wow';
 
 /*
  * The premium layer of the original design (Giriraj): same logo, palette and type,
@@ -53,6 +54,7 @@ export function AtelierHero({ data }: {data: HeroSection;}) {
       {/* reads over any photo: dark from the left and from the foot */}
       <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/35 to-transparent" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent sm:from-ink/40" />
+      <GoldDust />
 
       <div className="shell relative flex h-full items-end pb-16 sm:items-center sm:pb-0">
         <motion.div key={active.id} initial="hide" animate="show" className="max-w-[min(34rem,46vw)] text-cream max-sm:max-w-full">
@@ -151,6 +153,19 @@ export function ArchCollections({ data }: {data: CategoriesSection;}) {
 
 /** A piece on plum: the photo and the card are the same velvet, the words in ivory. */
 export function JewelCard({ product, index, href, onOpen, light }: {product: Product;index: number;href: string;onOpen?: () => void;light?: boolean;}) {
+  const tile = useRef<HTMLDivElement>(null);
+  // a gentle 3D lean toward the pointer, and a band of light that follows it
+  const tilt = (e: React.PointerEvent) => {
+    const el = tile.current;
+    if (!el || e.pointerType !== 'mouse') return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5,y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(900px) rotateY(${x * 9}deg) rotateX(${-y * 9}deg) scale(1.02)`;
+    el.style.setProperty('--sx', `${(x + 0.5) * 100}%`);
+  };
+  const reset = () => {
+    if (tile.current) tile.current.style.transform = '';
+  };
   return (
     <motion.a
       href={href}
@@ -167,7 +182,13 @@ export function JewelCard({ product, index, href, onOpen, light }: {product: Pro
       transition={{ duration: 0.7, delay: index % 4 * 0.07, ease: EASE }}
       className="group block">
 
-      <div className="relative aspect-[4/5] overflow-hidden shadow-[0_30px_60px_-35px_rgb(28_10_36/0.65)] transition-shadow duration-700 group-hover:shadow-[0_40px_80px_-30px_rgb(28_10_36/0.8)]" style={{ background: PLUM }}>
+      <div
+        ref={tile}
+        onPointerMove={tilt}
+        onPointerLeave={reset}
+        className="relative aspect-[4/5] overflow-hidden shadow-[0_30px_60px_-35px_rgb(28_10_36/0.65)] transition-[transform,box-shadow] duration-500 ease-out [transform-style:preserve-3d] group-hover:shadow-[0_40px_80px_-30px_rgb(28_10_36/0.8)]"
+        style={{ background: PLUM }}>
+        <span aria-hidden className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: 'radial-gradient(circle at var(--sx, 50%) 30%, rgb(255 236 180 / 0.28), transparent 45%)' }} />
         <img src={product.image} alt={product.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06]" />
         <span aria-hidden className="pointer-events-none absolute inset-3 border opacity-0 transition-opacity duration-700 group-hover:opacity-100" style={{ borderColor: `${GOLD}99` }} />
         {product.badge &&

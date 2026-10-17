@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useContent } from '../hooks/useContent';
 import { OriginalPages, hasCollections } from '../components/site/original/Pages';
 import { ArchCollections, AtelierHero, JewelBox } from '../components/site/original/Atelier';
+import { GoldCursor, JewelShowcase, LogoIntro } from '../components/site/original/Wow';
 import { trackLead } from '../utils/leads';
 import { Header } from '../components/site/Header';
 import { Footer } from '../components/site/Footer';
@@ -219,9 +220,12 @@ export function Landing() {
   function renderSection(id: SectionId) {
     const element = renderSectionBody(id);
     if (!element) return null;
+    // the original design's moments between sections
+    const after = tpl.id === 'original' && id === 'featured' ? <JewelShowcase /> : null;
     return (
       <ErrorBoundary key={id} label={sectionLabel(id, sections[id])}>
         {element}
+        {after}
       </ErrorBoundary>);
 
   }
@@ -269,6 +273,7 @@ export function Landing() {
         {premium && tpl.cursorGlow && <CursorGlow />}
         {premium && <div aria-hidden className="tpl-grain" />}
         <SeoHead seo={content.seo} siteName={content.brand.name} />
+        {tpl.id === 'original' && <><LogoIntro /><GoldCursor /></>}
         <ErrorBoundary label="Header" fallback={null}>
           {tpl.header === 'original' ? <Header /> : <GlassHeader variant={tpl.header} />}
         </ErrorBoundary>
