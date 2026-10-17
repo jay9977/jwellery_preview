@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ArrowLeftIcon, ArrowUpRightIcon, MessageCircleIcon } from 'lucide-react';
 import { useContent } from '../../../hooks/useContent';
 import { startEnquiry } from '../../../utils/events';
@@ -11,6 +10,7 @@ import { Contact } from '../Contact';
 import { Editorial } from '../Editorial';
 import { Trust } from '../Trust';
 import { Faq } from '../Faq';
+import { JewelCard, PLUM } from './Atelier';
 
 /*
  * The inner pages of the original design (Giriraj). They use the same classes, colours
@@ -47,47 +47,10 @@ function PageTitle({ eyebrow, title, subtitle, back }: {eyebrow: string;title: s
 
 }
 
-/** A piece in a grid, the same card as the home page, opening its own page. */
-export function PieceCard({ product, index }: {product: Product;index: number;}) {
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, delay: index % 4 * 0.06 }}
-      className="group flex flex-col bg-cream">
-
-      <Link to={`/piece/${product.id}`} className="relative block aspect-square overflow-hidden" onClick={() => trackLead('quick-view', product.name, { interest: product.name })}>
-        <img
-          src={product.image}
-          alt={product.name}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-
-        {product.badge && <span className="meta absolute left-0 top-4 bg-emerald px-3 py-1.5 text-cream">{product.badge}</span>}
-      </Link>
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <Link to={`/piece/${product.id}`}>
-          <h3 className="display display-4 text-ink transition-colors group-hover:text-emerald">{product.name}</h3>
-        </Link>
-        <p className="meta mt-1.5 text-ink/45">{product.metal}</p>
-        <div className="mt-auto pt-5">
-          <Link
-            to={`/piece/${product.id}`}
-            className="meta block w-full border border-ink/20 py-2.5 text-center text-[10px] text-ink/75 transition-colors hover:border-emerald hover:bg-emerald hover:text-cream">
-
-            View piece
-          </Link>
-        </div>
-      </div>
-    </motion.article>);
-
-}
-
 function PieceGrid({ products }: {products: Product[];}) {
   return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-      {products.map((p, i) => <PieceCard key={p.id} product={p} index={i} />)}
+    <div className="grid grid-cols-2 gap-x-4 gap-y-12 p-4 sm:gap-x-6 sm:p-8 lg:grid-cols-4" style={{ background: PLUM }}>
+      {products.map((p, i) => <JewelCard key={p.id} product={p} index={i} href={`/piece/${p.id}`} />)}
     </div>);
 
 }
@@ -149,7 +112,7 @@ function CollectionPage() {
             <h1 className="display display-1 mt-4 text-ink">{collection.title}</h1>
             <p className="body-base mt-5 max-w-md text-ink/60">{collection.caption}</p>
           </div>
-          <div className="mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden bg-sand">
+          <div className="mx-auto aspect-[4/5.4] w-full max-w-sm overflow-hidden rounded-t-full" style={{ background: PLUM }}>
             <img src={collection.image} alt={collection.title} className="h-full w-full object-cover" />
           </div>
         </div>
@@ -196,7 +159,7 @@ function PiecePage() {
     <>
       <section className="w-full bg-cream">
         <div className="shell grid gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:gap-16">
-          <div className="aspect-square w-full overflow-hidden bg-sand lg:sticky lg:top-32 lg:self-start">
+          <div className="mx-auto aspect-[4/5] w-full max-w-[min(100%,calc((100svh-9rem)*0.8))] overflow-hidden lg:sticky lg:top-32 lg:self-start" style={{ background: PLUM }}>
             <img src={piece.image} alt={piece.name} className="h-full w-full object-cover" />
           </div>
           <div>

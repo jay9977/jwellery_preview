@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useContent } from '../hooks/useContent';
 import { OriginalPages, hasCollections } from '../components/site/original/Pages';
+import { ArchCollections, AtelierHero, JewelBox } from '../components/site/original/Atelier';
 import { trackLead } from '../utils/leads';
 import { Header } from '../components/site/Header';
 import { Footer } from '../components/site/Footer';
@@ -124,7 +125,8 @@ const LAYOUTS: {[K in LayoutSection]: Record<Layouts[K], React.ComponentType<{da
     horizontal: HorizontalHero,
     curtain: CurtainHero,
     stack: StackHero,
-    vitrine: VitrineHero
+    vitrine: VitrineHero,
+    atelier: AtelierHero
   },
   categories: {
     grid: Categories,
@@ -132,9 +134,10 @@ const LAYOUTS: {[K in LayoutSection]: Record<Layouts[K], React.ComponentType<{da
     circle: CircleCategories,
     scroll: ScrollCategories,
     accordion: AccordionCategories,
-    list: ListCategories
+    list: ListCategories,
+    arches: ArchCollections
   },
-  featured: { cards: Featured, framed: RoyalFeatured, minimal: MinimalFeatured, spotlight: SpotlightFeatured, carousel: CarouselFeatured },
+  featured: { cards: Featured, framed: RoyalFeatured, minimal: MinimalFeatured, spotlight: SpotlightFeatured, carousel: CarouselFeatured, jewelbox: JewelBox },
   promo: { split: Promo, parallax: RoyalPromo, band: BandPromo, textmask: TextMaskPromo },
   trust: { row: Trust, diamond: RoyalTrust, cards: CardsTrust, marquee: MarqueeTrust },
   testimonials: { grid: Testimonials, carousel: RoyalTestimonials, marquee: MarqueeTestimonials, stack: StackTestimonials },

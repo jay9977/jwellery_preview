@@ -29,6 +29,11 @@ function Sketch({ t, c }: {t: TemplateDef;c: ThemeColors;}) {
 
 
   const heroes: Record<HeroLayout, ReactNode> = {
+    atelier:
+    <>
+        {box({ inset: 0, borderRadius: 0 })}
+        <div className="absolute bottom-3 left-3 flex w-16 flex-col gap-1">{bar('80%', 4, '#fff')}{bar('55%', 2, c.gold)}</div>
+      </>,
     card:
     <>
         {box({ inset: 0, borderRadius: 0 })}
