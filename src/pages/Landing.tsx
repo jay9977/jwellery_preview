@@ -1,5 +1,7 @@
 import React, { Suspense, lazy, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useContent } from '../hooks/useContent';
+import { OriginalPages, hasCollections } from '../components/site/original/Pages';
 import { trackLead } from '../utils/leads';
 import { Header } from '../components/site/Header';
 import { Footer } from '../components/site/Footer';
@@ -185,6 +187,13 @@ export function Landing() {
     trackLead('arrived');
   }, [loaded, noSite]);
 
+  // The original design gets its own pages once its pieces are filed under collections.
+  const { pathname } = useLocation();
+  const innerPage = tpl.id === 'original' && pathname !== '/' && hasCollections(sections.featured?.items ?? []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   if (noSite) {
     return (
       <Suspense fallback={<div className="min-h-screen w-full bg-[#16120e]" />}>
@@ -261,7 +270,11 @@ export function Landing() {
           {tpl.header === 'original' ? <Header /> : <GlassHeader variant={tpl.header} />}
         </ErrorBoundary>
         <main>
-          {visibleCount === 0 ?
+          {innerPage ?
+          <ErrorBoundary label="Page">
+              <OriginalPages />
+            </ErrorBoundary> :
+          visibleCount === 0 ?
           <div className="shell max-w-xl py-32 text-center">
               <h1 className="display display-2 text-ink">Every section is hidden</h1>
               <p className="body-sm mt-4 text-ink/55">
