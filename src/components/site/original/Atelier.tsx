@@ -150,7 +150,7 @@ export function ArchCollections({ data }: {data: CategoriesSection;}) {
 }
 
 /** A piece on plum: the photo and the card are the same velvet, the words in ivory. */
-export function JewelCard({ product, index, href, onOpen }: {product: Product;index: number;href: string;onOpen?: () => void;}) {
+export function JewelCard({ product, index, href, onOpen, light }: {product: Product;index: number;href: string;onOpen?: () => void;light?: boolean;}) {
   return (
     <motion.a
       href={href}
@@ -167,7 +167,7 @@ export function JewelCard({ product, index, href, onOpen }: {product: Product;in
       transition={{ duration: 0.7, delay: index % 4 * 0.07, ease: EASE }}
       className="group block">
 
-      <div className="relative aspect-[4/5] overflow-hidden" style={{ background: PLUM }}>
+      <div className="relative aspect-[4/5] overflow-hidden shadow-[0_30px_60px_-35px_rgb(28_10_36/0.65)] transition-shadow duration-700 group-hover:shadow-[0_40px_80px_-30px_rgb(28_10_36/0.8)]" style={{ background: PLUM }}>
         <img src={product.image} alt={product.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06]" />
         <span aria-hidden className="pointer-events-none absolute inset-3 border opacity-0 transition-opacity duration-700 group-hover:opacity-100" style={{ borderColor: `${GOLD}99` }} />
         {product.badge &&
@@ -180,8 +180,9 @@ export function JewelCard({ product, index, href, onOpen }: {product: Product;in
         </span>
       </div>
       <div className="pt-5 text-center">
-        <h3 className="display display-4 text-cream">{product.name}</h3>
-        <p className="meta mt-1.5 text-cream/50">{product.metal}</p>
+        <h3 className={`display display-4 transition-colors ${light ? 'text-ink group-hover:text-emerald' : 'text-cream'}`}>{product.name}</h3>
+        <p className={`meta mt-1.5 ${light ? 'text-ink/45' : 'text-cream/50'}`}>{product.metal}</p>
+        <span aria-hidden className="mx-auto mt-3 block h-px w-0 transition-all duration-500 group-hover:w-10" style={{ background: GOLD }} />
       </div>
     </motion.a>);
 

@@ -49,8 +49,8 @@ function PageTitle({ eyebrow, title, subtitle, back }: {eyebrow: string;title: s
 
 function PieceGrid({ products }: {products: Product[];}) {
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-12 p-4 sm:gap-x-6 sm:p-8 lg:grid-cols-4" style={{ background: PLUM }}>
-      {products.map((p, i) => <JewelCard key={p.id} product={p} index={i} href={`/piece/${p.id}`} />)}
+    <div className="grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-7 lg:grid-cols-4 lg:gap-x-8">
+      {products.map((p, i) => <JewelCard key={p.id} product={p} index={i} href={`/piece/${p.id}`} light />)}
     </div>);
 
 }
