@@ -1,8 +1,12 @@
 import { motion } from 'framer-motion';
 import { ArrowRightIcon } from 'lucide-react';
 import type { EditorialSection } from '../../types/content';
+import { useContent } from '../../hooks/useContent';
 
 export function Editorial({ data }: {data: EditorialSection;}) {
+  // The original design (Giriraj) uses portrait jewellery photos: a tall frame shows the whole piece.
+  const templateId = useContent().content.theme.templateId;
+  const portrait = !templateId || templateId === 'original';
   return (
     <section id="editorial" className="section-y w-full bg-cream">
       <div className="shell grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -11,7 +15,7 @@ export function Editorial({ data }: {data: EditorialSection;}) {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6 }}
-          className="aspect-[4/3] overflow-hidden bg-sand">
+          className={`${portrait ? 'mx-auto aspect-[4/5] w-full max-w-md lg:max-w-none' : 'aspect-[4/3]'} overflow-hidden bg-sand`}>
           
           <img src={data.image} alt={data.title} className="h-full w-full object-cover" />
         </motion.div>
