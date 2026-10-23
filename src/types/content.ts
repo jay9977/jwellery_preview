@@ -348,6 +348,8 @@ export interface ContactSection {
   formCtaLabel: string;
   successMessage: string;
   showSocial: boolean;
+  /** Named on the privacy policy (IT Rules 2011, rule 5(9)). Empty shows The Proprietor. */
+  grievanceOfficer?: string;
 }
 
 /* ---------- Sections created from the admin panel ---------- */
