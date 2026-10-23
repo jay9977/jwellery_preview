@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useContent } from '../hooks/useContent';
 import { OriginalPages, hasCollections } from '../components/site/original/Pages';
+import { PrivacyPolicy, displayName } from '../components/site/PrivacyPolicy';
 import { ArchCollections, AtelierHero, JewelBox } from '../components/site/original/Atelier';
 import { AtelierFaq, AtelierNewsletter } from '../components/site/original/Lower';
 import { AtelierPromo, AtelierTestimonials, AtelierTrust } from '../components/site/original/Middle';
@@ -196,7 +197,8 @@ export function Landing() {
 
   // The original design gets its own pages once its pieces are filed under collections.
   const { pathname } = useLocation();
-  const innerPage = tpl.id === 'original' && pathname !== '/' && hasCollections(sections.featured?.items ?? []);
+  const privacyPage = pathname.replace(/\/$/, '') === '/privacy';
+  const innerPage = !privacyPage && tpl.id === 'original' && pathname !== '/' && hasCollections(sections.featured?.items ?? []);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -276,13 +278,15 @@ export function Landing() {
         {premium && tpl.scroll === 'progress' && <ScrollProgress />}
         {premium && tpl.cursorGlow && <CursorGlow />}
         {premium && <div aria-hidden className="tpl-grain" />}
-        <SeoHead seo={content.seo} siteName={content.brand.name} />
+        <SeoHead seo={privacyPage ? { ...content.seo, title: `Privacy Policy · ${displayName(content.brand.name)}` } : content.seo} siteName={content.brand.name} />
         {tpl.id === 'original' && <><LogoIntro /><DiamondCursor /><GoldThread /><GirirajMotion /></>}
         <ErrorBoundary label="Header" fallback={null}>
           {tpl.header === 'original' ? <Header /> : <GlassHeader variant={tpl.header} />}
         </ErrorBoundary>
         <main>
-          {innerPage ?
+          {privacyPage ?
+          <PrivacyPolicy skin="original" /> :
+          innerPage ?
           <ErrorBoundary label="Page">
               <OriginalPages />
             </ErrorBoundary> :

@@ -94,7 +94,9 @@ export function Footer({ wordmark = false }: {wordmark?: boolean;}) {
         }
 
         <div className={`${wordmark ? 'mt-6' : 'mt-12'} flex flex-col-reverse items-center justify-between gap-4 border-t border-cream/10 pt-6 sm:flex-row`}>
-          <p className="text-xs text-cream/45">{footer.copyright}</p>
+          <p className="text-xs text-cream/45">
+            {footer.copyright} · <a href="/privacy" className="underline-offset-4 hover:text-cream hover:underline">Privacy Policy</a>
+          </p>
           {social.length > 0 &&
           <ul className="flex flex-wrap items-center justify-center gap-2">
               {social.map((link) => {

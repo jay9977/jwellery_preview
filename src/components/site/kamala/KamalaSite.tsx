@@ -8,6 +8,7 @@ import { Cursor, Footer, Header, Intro } from './Chrome';
 import { HomePage } from './Home';
 import { BridalPage, CollectionPage, CollectionsPage, ContactPage, HeritagePage, JournalPage, NotFound, PiecePage } from './Pages';
 import { Lotus, useCatalogue } from './kit';
+import { PrivacyPolicy } from '../PrivacyPolicy';
 import './kamala.css';
 
 /** A wine curtain with the lotus sweeps over the page between routes. */
@@ -52,7 +53,7 @@ export default function KamalaSite() {
         ['--k-silk' as string]: colors.sand
       }}>
 
-      <SeoHead seo={content.seo} siteName={content.brand.name} />
+      <SeoHead seo={location.pathname.replace(/\/$/, '') === '/privacy' ? { ...content.seo, title: `Privacy Policy · ${content.brand.name.trim()}` } : content.seo} siteName={content.brand.name} />
       <Intro name={content.brand.name} logo={content.brand.logo} />
       <Cursor />
       <div aria-hidden className="k-grain" />
@@ -77,6 +78,7 @@ export default function KamalaSite() {
               <Route path="heritage" element={<HeritagePage />} />
               <Route path="journal" element={<JournalPage />} />
               <Route path="contact" element={<ContactPage />} />
+              <Route path="privacy" element={<PrivacyPolicy skin="kamala" />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </ErrorBoundary>

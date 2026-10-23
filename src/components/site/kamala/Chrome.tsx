@@ -377,7 +377,7 @@ export function Footer() {
         <div>
           <p className="k-eyebrow text-[var(--k-ruby)]">The house</p>
           <ul className="mt-5 space-y-2.5 text-sm">
-            {[['/bridal', 'Bridal'], ['/heritage', 'Heritage'], ['/journal', 'Journal'], ['/contact', 'Book a visit']].map(([to, label]) =>
+            {[['/bridal', 'Bridal'], ['/heritage', 'Heritage'], ['/journal', 'Journal'], ['/contact', 'Book a visit'], ['/privacy', 'Privacy Policy']].map(([to, label]) =>
             <li key={to}><Link to={to} className="k-link">{label}</Link></li>
             )}
           </ul>
@@ -401,12 +401,12 @@ export function Footer() {
           }
         </div>
       </div>
-      <div className="relative mt-20 select-none px-3 text-center" aria-hidden>
+      <div className="pointer-events-none relative mt-20 select-none px-3 text-center" aria-hidden>
         <p className="k-display k-gold-text whitespace-nowrap k-wordmark leading-[0.85]">{/* "Shri Laxmi Jewellers & Son" → "Shri Laxmi": the wordmark keeps to the name itself */}
           {brand.name.replace(/\s*jewellers?\b.*$/i, '').trim() || brand.name}</p>
       </div>
       <div className="mx-auto flex max-w-7xl flex-col gap-2 border-t border-[color-mix(in_srgb,var(--k-ink)_10%,transparent)] px-5 py-6 text-xs text-[color-mix(in_srgb,var(--k-ink)_50%,transparent)] sm:flex-row sm:justify-between sm:px-8">
-        <p>{footer.copyright}</p>
+        <p>{footer.copyright} · <Link to="/privacy" className="k-link">Privacy Policy</Link></p>
         <p>{(sections.trust?.items ?? []).slice(0, 2).map((t) => t.title).join(' · ')}</p>
       </div>
     </footer>);
