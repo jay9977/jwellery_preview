@@ -13,6 +13,7 @@ import jwt from 'jsonwebtoken';
 import { Prisma, PrismaClient } from '@prisma/client';
 import dns from 'node:dns/promises';
 import { assembleContent, latestVersion, saveContent } from './lib/content.js';
+import { privacyHtml } from '../../src/shared/privacy.js';
 import { buildSiteContent, rewriteSiteCopy } from './lib/generate.js';
 import { freshPhotos } from './lib/images.js';
 import {
@@ -374,6 +375,29 @@ app.get('/api/auth/me', requireAuth, async (req, res, next) => {
     next(err);
   }
 });
+
+/**
+ * Public: the store's privacy policy as a complete HTML page, readable with no JavaScript.
+ * Meta (and other crawlers) read the privacy URL without running the site's scripts, so
+ * this is what they must get. Served at /api/privacy, and at /privacy when the web server
+ * routes that path here. The store is found from the domain, exactly like the website.
+ */
+async function privacyPage(req, res, next) {
+  try {
+    const host = req.get('x-site-host') || req.hostname;
+    const tenant =
+      (await tenantBySlug(prisma, req.query.site || req.get('x-tenant'))) ??
+      (await tenantByHost(prisma, host));
+    if (!tenant) return res.status(404).type('text/plain').send('No website is set up for this domain.');
+    const content = await assembleContent(prisma, tenant.id);
+    if (!content) return res.status(404).type('text/plain').send('No website is set up for this domain.');
+    res.set('Cache-Control', 'public, max-age=300');
+    res.type('html').send(privacyHtml(content, tenant.domain || host));
+  } catch (err) {
+    next(err);
+  }
+}
+app.get(['/privacy', '/api/privacy'], publicLimiter, privacyPage);
 
 /** Public: full content document for the landing page */
 app.get('/api/content', publicLimiter, optionalAuth, withTenant, async (req, res, next) => {
