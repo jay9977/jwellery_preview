@@ -448,7 +448,9 @@ export function SectionEditor({ id, onDeleted }: {id: SectionId;onDeleted?: () =
               value={item.specs}
               onChange={(v) => update({ specs: v })}
               placeholder={'Purity: 22K BIS Hallmarked\nGross weight: 18.6 g\nAvailable sizes: 2.4 to 2.8'}
-              hint="One per line as “Label: Value”. Shown in the quick view. Leave empty to hide." />
+              hint={content.theme.templateId === 'paithani' ?
+              'One per line as “Label: Value”. To place this piece in the menus and filters, add “Style: Jhumkas” and “Occasion: Wedding”, and write Gold, Diamond, Platinum, Gemstone or Silver in the Metal box above.' :
+              'One per line as “Label: Value”. Shown in the quick view. Leave empty to hide.'} />
 
                 <ImageField label="Product image" value={item.image} onChange={(v) => update({ image: v })} />
               </>

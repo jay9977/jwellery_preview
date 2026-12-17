@@ -212,6 +212,14 @@ ORIGINAL,
   mode: 'light', header: 'center', shape: 'arch', motion: 'curtain', hover: 'glow', scroll: 'parallax',
   palette: 'laxmi-lotus', font: 'kamala',
   layout: { hero: 'story-orbit', categories: 'arch', featured: 'framed', promo: 'parallax', trust: 'diamond', testimonials: 'carousel', editorial: 'arch', gallery: 'mosaic', journal: 'feature', faq: 'sticky', newsletter: 'glass' }
+},
+{
+  id: 'paithani',
+  name: 'Paithani',
+  description: 'A full jewellery store: search, wishlist and enquiry bag, a wide menu, rounded banners, and categories framed in the store emblem.',
+  mode: 'light', header: 'center', shape: 'arch', motion: 'zoom', hover: 'tilt', scroll: 'progress',
+  palette: 'paithani-coral', font: 'paithani',
+  layout: { hero: 'story-orbit', categories: 'circle', featured: 'framed', promo: 'parallax', trust: 'diamond', testimonials: 'carousel', editorial: 'arch', gallery: 'mosaic', journal: 'feature', faq: 'cards', newsletter: 'glass' }
 }];
 
 

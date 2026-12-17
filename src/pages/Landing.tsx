@@ -176,6 +176,8 @@ function CursorGlow() {
 const PlatformHome = lazy(() => import('./PlatformHome').then((m) => ({ default: m.PlatformHome })));
 /** Kamala is a whole multi-page house of its own, loaded only for the client who has it. */
 const KamalaSite = lazy(() => import('../components/site/kamala/KamalaSite'));
+/** Paithani: the same idea for Gajlaxmi, in the coral of its logo. */
+const PaithaniSite = lazy(() => import('../components/site/paithani/PaithaniSite'));
 
 export function Landing() {
   const { content, loaded, suspended, noSite } = useContent();
@@ -217,6 +219,14 @@ export function Landing() {
     return (
       <Suspense fallback={<div className="min-h-screen w-full bg-[#4a0d24]" />}>
         <KamalaSite />
+      </Suspense>);
+
+  }
+
+  if (tpl.id === 'paithani') {
+    return (
+      <Suspense fallback={<div className="min-h-screen w-full bg-[#f04e58]" />}>
+        <PaithaniSite />
       </Suspense>);
 
   }

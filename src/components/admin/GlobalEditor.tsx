@@ -18,6 +18,14 @@ export function GlobalEditor() {
         <TextField label="Store name" value={content.brand.name} onChange={(v) => updateBrand({ name: v })} />
         <TextField label="Tagline" value={content.brand.tagline} onChange={(v) => updateBrand({ tagline: v })} />
         <TextField label="Phone" value={content.brand.phone} onChange={(v) => updateBrand({ phone: v })} />
+        {content.theme.templateId === 'paithani' &&
+        <TextAreaField
+          label="Today's metal rates"
+          value={content.brand.metalRates ?? ''}
+          onChange={(v) => updateBrand({ metalRates: v })}
+          placeholder={'22K gold: ₹ 0,000 / g\n24K gold: ₹ 0,000 / g\nSilver: ₹ 00 / g'}
+          hint="One per line, name and rate separated by a colon. The first line also shows in the menu bar. Leave empty to ask visitors to call for the rate." />
+        }
       </div>
 
       <div className="space-y-4 rounded-lg border border-slate-200 bg-white p-4">

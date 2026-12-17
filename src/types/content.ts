@@ -77,7 +77,7 @@ export interface FontPair {
 export type TemplateId =
 'original' | 'classic' | 'royal' | 'modern' | 'blush' | 'temple' | 'midnight' |
 'polki' | 'pearl' | 'emerald' | 'velvet' | 'sunlit' | 'heirloom' |
-'aurora' | 'celeste' | 'rani' | 'solitaire' | 'kamala';
+'aurora' | 'celeste' | 'rani' | 'solitaire' | 'kamala' | 'paithani';
 
 export interface Theme {
   paletteId: string;
@@ -105,6 +105,8 @@ export interface Brand {
   footerLogo: string;
   /** Rendered footer logo height in px. */
   footerLogoHeight: number;
+  /** Today's rates, one per line as "22K gold: ₹ ... / g". Shown by store templates; empty hides them. */
+  metalRates?: string;
 }
 
 export interface SeoSettings {
