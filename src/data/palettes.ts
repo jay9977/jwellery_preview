@@ -54,6 +54,19 @@ export const PALETTES: Palette[] = [
   }
 },
 {
+  id: 'paithani-coral',
+  name: 'Paithani Coral',
+  description: 'The logo coral on white, with a deeper shade of the same coral',
+  colors: {
+    cream: '#ffffff',
+    sand: '#fdecec',
+    ink: '#3b1013',
+    accent: '#f04e58',
+    accentDeep: '#a51c28',
+    gold: '#c99a45'
+  }
+},
+{
   id: 'midnight-champagne',
   name: 'Midnight & Champagne',
   description: 'Dark, modern, high jewellery',
@@ -602,6 +615,12 @@ export const CUSTOM_PALETTE_PREFIX = 'custom-';
 export const isCustomPaletteId = (id: string) => id.startsWith(CUSTOM_PALETTE_PREFIX);
 
 export const FONT_PAIRS: FontPair[] = [
+{
+  id: 'paithani',
+  name: 'Paithani',
+  display: 'Marcellus, Georgia, serif',
+  body: 'Manrope, ui-sans-serif, system-ui, sans-serif'
+},
 {
   id: 'kamala',
   name: 'Kamala',

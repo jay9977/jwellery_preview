@@ -1,0 +1,61 @@
+/* Paithani: the Gajlaxmi store. White page, the logo's coral on bars, links and buttons, one pale tint. */
+.paithani {
+  --p-deep: #c4202d;   /* coral, deep enough for text and buttons */
+  --p-tint: #fef4f4;   /* every second band */
+  --p-line: #f1dcdd;
+  --p-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  background: #fff;
+  color: var(--p-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+.paithani ::selection { background: var(--p-coral); color: #fff; }
+.p-display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.005em; line-height: 1.15; }
+.p-h1 { font-size: clamp(1.75rem, 2.6vw, 2.4rem); }
+.p-h2 { font-size: clamp(1.5rem, 2.1vw, 1.95rem); }
+
+.p-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 48px; padding: 0.75rem 1.6rem; border-radius: 8px;
+  font-size: 15px; font-weight: 600; text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s var(--p-ease);
+}
+.p-btn:active { transform: scale(0.97); }
+.p-btn-solid { background: var(--p-deep); color: #fff; }
+.p-btn-white { background: #fff; color: var(--p-deep); }
+.p-btn-line { border: 1px solid var(--p-deep); color: var(--p-deep); background: #fff; }
+
+/* The badge: a ribbon with a notch cut from its end */
+.p-ribbon { clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%); }
+
+.p-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 2px; transition: background-size 0.3s var(--p-ease); }
+.p-card-photo, .p-zoom { transition: transform 0.6s var(--p-ease); }
+.p-heart svg { transition: transform 0.2s var(--p-ease); }
+
+/* Category windows: the medallion rides on the sill, the frame waits undrawn */
+.p-medal { transform: translate(-50%, 42%); transition: transform 0.45s var(--p-ease); }
+.p-frame { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.2s ease; }
+.group:focus-visible .p-frame { opacity: 1; stroke-dashoffset: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .p-medal { transform: translate(-50%, 34%) scale(1.14); }
+  .group:hover .p-frame { opacity: 1; stroke-dashoffset: 0; }
+  .p-btn-solid:hover { background: var(--p-dark); }
+  .p-btn-white:hover { background: var(--p-tint); }
+  .p-btn-line:hover { background: var(--p-deep); color: #fff; }
+  .p-link:hover { background-size: 100% 1px; }
+  .group:hover .p-card-photo { transform: scale(1.06); }
+  .group:hover .p-zoom { transform: scale(1.04); }
+  .p-heart:hover svg { transform: scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-card-photo, .p-zoom { transition: none; transform: none !important; }
+  .p-medal, .p-frame { transition: none; }
+}
+
+.paithani :focus-visible { outline: 2px solid var(--p-deep); outline-offset: 2px; }
+.p-on-coral :focus-visible { outline-color: #fff; }
+.p-no-scrollbar { scrollbar-width: none; }
+.p-no-scrollbar::-webkit-scrollbar { display: none; }
+/* The shared contact block's heading is replaced by the page title. */
+.paithani-contact h2:empty { display: none; }
